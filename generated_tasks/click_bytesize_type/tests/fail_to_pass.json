@@ -1,0 +1,14 @@
+[
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_basic_parsing",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_binary_mode",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_rounding",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_init_validation",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_range_validation",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_invalid_inputs",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_integer_input",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_cli_integration",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_help_metavar",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_to_info_dict",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_case_insensitivity",
+  "tests/test_feature_click_bytesize_type.py::test_bytesize_large_units"
+]

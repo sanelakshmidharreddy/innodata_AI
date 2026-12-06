@@ -1,0 +1,96 @@
+# Team Thrones — Innodata AI Hackathon 2026 (Track 1: Coding Task Factory)
+
+Automated **Harbor v0.25.x** Coding Task Factory that ingests a clean, pinned open-source repository and produces validated, zero-leakage feature-development benchmark task packages in Docker.
+
+## Architecture Highlights
+
+1. **AST Repository Analyzer (`factory/analyzer.py`)**: Clones the target repo at a verified release commit (`pallets/click` tag `8.5.1`, `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`), indexes modules/classes/methods/exports via Python `ast`, and freezes a verified `pass_to_pass` baseline regression suite (`192` tests across 17 core Click test files).
+2. **Disjoint 5-Subsystem Planner + Upstream Existence Guard (`factory/planner.py`)**: Enforces 1 task per orthogonal Click subsystem (`click_mutex_options`, `click_bytesize_type`, `click_help_sections`, `click_command_aliases`, `click_lifecycle_hooks`) and verifies via AST that none of the proposed APIs exist upstream at `base_commit` ([`evidence/diversity_matrix.json`](evidence/diversity_matrix.json)).
+3. **Decoupled 2-Pass Synthesizer & Zero-Leakage Auditor (`factory/synthesizer.py`, `factory/spec_auditor.py`)**:
+   - **Pass A** generates `instruction.md` (with a leading `harbor-canary` UUID4 anti-contamination marker) and implements the feature inside an isolated `git worktree` to emit `solution/fix.patch`.
+   - **Pass B** synthesizes `tests/test_feature_<id>.py` seeing **only** `instruction.md` and public signatures (never `solution/fix.patch`).
+   - **Auditor Gate** scans `instruction.md` against newly added private symbols in `fix.patch` and verifies test-to-spec traceability.
+4. **Harbor v0.25.x Packager & Self-Healing Validator (`factory/packager.py`, `factory/validator.py`)**: Emits compliant Harbor task packages (`[verifier] environment_mode = "shared"`, inline heredoc `solution/solve.sh`, Unix LF line endings, `tests/grade.py` implementing Innodata's piecewise reward formula), runs `harbor lint`, `harbor run -a nop` (`0.0`), and `harbor run -a oracle` (`1.0`) with up to 3 automated traceback-driven repair retries.
+5. **Closed-Loop AST Mutation Hardening (`factory/mutator.py`)**: Injects 3 AST mutants per newly added feature implementation inside Docker and iteratively synthesizes killing tests if any mutant survives ([`evidence/mutation_report.json`](evidence/mutation_report.json)).
+6. **"Run Everywhere" Pluggable Distribution (`factory/adapters/`, `generated_tasks/dataset.toml`)**: Live adapter for `pallets/click`, documented `RepoAdapter` scaffolds for `colinhacks/zod` (TypeScript/vitest) and `open-source-parsers/jsoncpp` (C++/CMake/ctest), and a Harbor [`generated_tasks/dataset.toml`](generated_tasks/dataset.toml) manifest.
+
+---
+
+## Setup
+
+### Prerequisites
+- Python `>=3.11`
+- Docker Desktop / Docker Engine running (`docker info` succeeds)
+- Git
+
+### Installation
+```bash
+pip install -r requirements.txt
+# Verify Harbor v0.25.x CLI is on PATH (on Windows, add Python Scripts dir to PATH if needed)
+harbor --version
+```
+
+> **Windows PATH Note:** On Windows user-site Python installs, `harbor.exe` may be placed in `%APPDATA%\Python\Python314\Scripts\harbor.exe`. `factory.py` auto-resolves it via `shutil.which("harbor")` with fallback to Python `Scripts\` directories.
+
+### LLM Provider Configuration
+Copy `.env.example` to `.env` (gitignored) or export one environment variable:
+```bash
+cp .env.example .env
+# Set GEMINI_API_KEY, OPENAI_API_KEY, or ANTHROPIC_API_KEY in .env or shell env
+```
+
+---
+
+## Single-Command Factory Execution
+
+Generate, lint, Harbor-validate (`nop=0.0`, `oracle=1.0`), and mutation-harden all 5 tasks:
+```bash
+python factory.py --repo https://github.com/pallets/click --ref 8.5.1 --count 5 --out ./generated_tasks
+```
+
+Useful flags:
+- `--tasks click_bytesize_type`: Run a single task or comma-separated subset.
+- `--provider auto|gemini|anthropic|openai|claude-cli|gemini-cli|codex-cli`: Override LLM backend.
+- `--skip-mutation`: Skip Stage 6 AST mutation testing.
+
+Run the factory pipeline's own unit tests:
+```bash
+pytest tests/
+```
+
+---
+
+## Official Harbor v0.25.x Validation & "Run Everywhere" Commands
+
+Validate an individual task:
+```bash
+harbor lint generated_tasks/click_bytesize_type
+harbor run -p generated_tasks/click_bytesize_type -a nop -k 1 -o ./tmp_nop --no-delete -y
+harbor run -p generated_tasks/click_bytesize_type -a oracle -k 1 -o ./tmp_oracle --no-delete -y
+```
+
+Run the full certified dataset locally, directly from GitHub, or on cloud sandboxes:
+```bash
+# Local dataset directory
+harbor run -p ./generated_tasks -a oracle -k 1 -y
+
+# Remote directly from GitHub
+harbor run --repo sanelakshmidharreddy/innodata_AI -p ./generated_tasks -a oracle -k 1 -y
+
+# Cloud sandbox backend (e.g., Daytona / Modal / E2B)
+harbor run -p ./generated_tasks -e daytona -a oracle -k 1 -y
+```
+
+---
+
+## Live 5-Task Judge Validation Scorecard (`pallets/click` @ `8.5.1`)
+
+All metrics below are from real Docker/Harbor v0.25.0 runs recorded in [`evidence/telemetry.json`](evidence/telemetry.json), [`evidence/mutation_report.json`](evidence/mutation_report.json), and [`evidence/validation_report.md`](evidence/validation_report.md):
+
+| Task ID | Subsystem | `base_commit` | `harbor lint` | `nop` Reward | `oracle` Reward | F2P | P2P | Repair Retries | Mutation Kill Rate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `click_mutex_options` | Parameter Constraint Engine | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` | PASS | `0.0` | `1.0` | 12 | 192 | 3 | 3/3 (100%) |
+| `click_bytesize_type` | Custom Type Conversion System | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` | PASS | `0.0` | `1.0` | 12 | 192 | 1 | 3/3 (100%) |
+| `click_help_sections` | Help Formatting & Presentation | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` | PASS | `0.0` | `1.0` | 11 | 192 | 2 | 3/3 (100%) |
+| `click_command_aliases` | Command Dispatch & Shell Completion | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` | PASS | `0.0` | `1.0` | 12 | 192 | 2 | skipped (`--skip-mutation`) |
+| `click_lifecycle_hooks` | Execution Lifecycle & Testing Observability | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` | PASS | `0.0` | `1.0` | 13 | 192 | 1 | skipped (`--skip-mutation`) |

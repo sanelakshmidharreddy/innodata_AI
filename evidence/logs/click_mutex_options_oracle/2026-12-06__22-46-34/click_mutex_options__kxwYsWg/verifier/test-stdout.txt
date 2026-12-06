@@ -1,0 +1,45 @@
+[grade.py] p2p exit=0
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+................................................                         [100%]
+-------------------- generated xml file: /tmp/p2p_junit.xml --------------------
+192 passed in 0.89s
+
+[grade.py] f2p exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /app
+collecting ... collected 12 items
+
+::test_mutex_group_conflict PASSED                                       [  8%]
+::test_mutex_group_no_conflict PASSED                                    [ 16%]
+::test_requires_missing_dependency PASSED                                [ 25%]
+::test_requires_satisfied_dependency PASSED                              [ 33%]
+::test_requires_by_flag_name PASSED                                      [ 41%]
+::test_default_values_ignored_for_mutex PASSED                           [ 50%]
+::test_env_var_source_awareness PASSED                                   [ 58%]
+::test_help_output_not_interfered PASSED                                 [ 66%]
+::test_flag_is_active_only_if_set PASSED                                 [ 75%]
+::test_multiple_requires_chain PASSED                                    [ 83%]
+::test_mutex_group_with_three_options PASSED                             [ 91%]
+::test_requires_with_multiple_dependencies PASSED                        [100%]
+
+==================================== PASSES ====================================
+-------------------- generated xml file: /tmp/f2p_junit.xml --------------------
+=========================== short test summary info ============================
+PASSED ::test_mutex_group_conflict
+PASSED ::test_mutex_group_no_conflict
+PASSED ::test_requires_missing_dependency
+PASSED ::test_requires_satisfied_dependency
+PASSED ::test_requires_by_flag_name
+PASSED ::test_default_values_ignored_for_mutex
+PASSED ::test_env_var_source_awareness
+PASSED ::test_help_output_not_interfered
+PASSED ::test_flag_is_active_only_if_set
+PASSED ::test_multiple_requires_chain
+PASSED ::test_mutex_group_with_three_options
+PASSED ::test_requires_with_multiple_dependencies
+============================== 12 passed in 0.03s ==============================
+
+[grade.py] SUMMARY: {"task_id": "click_mutex_options", "p2p_passed": 192, "p2p_total": 192, "p2p_failed": 0, "f2p_passed": 12, "f2p_total": 12, "reward": 1.0}

@@ -1,0 +1,43 @@
+[grade.py] p2p exit=0
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+................................................                         [100%]
+-------------------- generated xml file: /tmp/p2p_junit.xml --------------------
+192 passed in 0.86s
+
+[grade.py] f2p exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /app
+collecting ... collected 11 items
+
+::test_help_section_basic_grouping PASSED                                [  9%]
+::test_help_section_multiple_sections PASSED                             [ 18%]
+::test_help_section_mixed_with_default PASSED                            [ 27%]
+::test_help_section_hidden_option_exclusion PASSED                       [ 36%]
+::test_help_section_suppress_empty_section PASSED                        [ 45%]
+::test_help_section_ordering_by_first_appearance PASSED                  [ 54%]
+::test_help_section_none_is_default PASSED                               [ 63%]
+::test_help_section_interaction_with_arguments PASSED                    [ 72%]
+::test_help_section_formatting_preservation PASSED                       [ 81%]
+::test_help_section_multiple_options_same_section PASSED                 [ 90%]
+::test_help_section_empty_string_as_header PASSED                        [100%]
+
+==================================== PASSES ====================================
+-------------------- generated xml file: /tmp/f2p_junit.xml --------------------
+=========================== short test summary info ============================
+PASSED ::test_help_section_basic_grouping
+PASSED ::test_help_section_multiple_sections
+PASSED ::test_help_section_mixed_with_default
+PASSED ::test_help_section_hidden_option_exclusion
+PASSED ::test_help_section_suppress_empty_section
+PASSED ::test_help_section_ordering_by_first_appearance
+PASSED ::test_help_section_none_is_default
+PASSED ::test_help_section_interaction_with_arguments
+PASSED ::test_help_section_formatting_preservation
+PASSED ::test_help_section_multiple_options_same_section
+PASSED ::test_help_section_empty_string_as_header
+============================== 11 passed in 0.04s ==============================
+
+[grade.py] SUMMARY: {"task_id": "click_help_sections", "p2p_passed": 192, "p2p_total": 192, "p2p_failed": 0, "f2p_passed": 11, "f2p_total": 11, "reward": 1.0}

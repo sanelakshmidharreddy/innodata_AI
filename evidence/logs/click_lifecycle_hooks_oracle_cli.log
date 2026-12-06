@@ -1,0 +1,31 @@
+CMD: C:\Users\Sanel\AppData\Roaming\Python\Python314\Scripts\harbor.exe run -p C:\Users\Sanel\Downloads\INDODATA_AI\generated_tasks\click_lifecycle_hooks -a oracle -k 1 -o C:\Users\Sanel\Downloads\INDODATA_AI\evidence\logs\click_lifecycle_hooks_oracle --no-delete -y
+EXIT: 0
+--- STDOUT ---
+  1/1 Mean: 1.000 ---------------------------------------- 0:00:22 0:00:00
+adhoc • oracle
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 22s
+Results written to 
+C:\Users\Sanel\Downloads\INDODATA_AI\evidence\logs\click_lifecycle_hooks_oracle
+\2026-12-06__23-05-05\result.json
+Inspect results by running `harbor view 
+C:\Users\Sanel\Downloads\INDODATA_AI\evidence\logs\click_lifecycle_hooks_oracle
+`
+Share results by running `harbor upload 
+C:\Users\Sanel\Downloads\INDODATA_AI\evidence\logs\click_lifecycle_hooks_oracle
+\2026-12-06__23-05-05`
+
+
+--- STDERR ---

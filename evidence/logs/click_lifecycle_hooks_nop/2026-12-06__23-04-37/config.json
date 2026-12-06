@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__23-04-37",
+    "jobs_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_lifecycle_hooks_nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_lifecycle_hooks"
+        }
+    ]
+}

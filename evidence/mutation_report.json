@@ -1,0 +1,129 @@
+{
+  "repository": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "tasks": [
+    {
+      "task_id": "click_mutex_options",
+      "initial_kill_rate": 1.0,
+      "final_kill_rate": 1.0,
+      "total_mutants": 3,
+      "killed_mutants": 3,
+      "hardening_rounds": 0,
+      "added_killing_tests": [],
+      "mutants": [
+        {
+          "mutant_id": "M1_condition_invert",
+          "file_path": "src/click/core.py",
+          "operator": "condition_invert",
+          "description": "Invert if-condition `source is None or source == ParameterSource.DEFAULT` at line 1405",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1402,7 +1402,7 @@\n \n         def is_active(p: Option) -> bool:\n             source = ctx.get_parameter_source(p.name)\n-            if source is None or source == ParameterSource.DEFAULT:\n+            if not (source is None or source == ParameterSource.DEFAULT):\n                 return False\n             if p.is_flag and p.default is False and ctx.params.get(p.name) is False:\n                 return False\n",
+          "log_excerpt": "de\n\n/tests/test_feature_click_mutex_options.py:75: AssertionError\n_____________________ test_mutex_group_with_three_options ______________________\n\n    def test_mutex_group_with_three_options():\n        @click.command()\n        @click.option(\"--a\", mutex_group=\"g1\")\n        @click.option(\"--b\", mutex_group=\"g1\")\n        @click.option(\"--c\", mutex_group=\"g1\")\n        def cli(a, b, c):\n            pass\n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--a\", \"1\", \"--c\", \"3\"])\n>       assert result.exit_code != 0\nE       assert 0 != 0\nE        +  where 0 = <Result okay>.exit_code\n\n/tests/test_feature_click_mutex_options.py:120: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_mutex_options.py::test_mutex_group_conflict\nFAILED ../tests/test_feature_click_mutex_options.py::test_requires_missing_dependency\nFAILED ../tests/test_feature_click_mutex_options.py::test_default_values_ignored_for_mutex\nFAILED ../tests/test_feature_click_mutex_options.py::test_env_var_source_awareness\nFAILED ../tests/test_feature_click_mutex_options.py::test_mutex_group_with_three_options\n5 failed, 7 passed in 0.23s"
+        },
+        {
+          "mutant_id": "M2_boolop_flip",
+          "file_path": "src/click/core.py",
+          "operator": "boolop_flip",
+          "description": "Flip boolean operator at line 1405",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1402,7 +1402,7 @@\n \n         def is_active(p: Option) -> bool:\n             source = ctx.get_parameter_source(p.name)\n-            if source is None or source == ParameterSource.DEFAULT:\n+            if (source is None and source == ParameterSource.DEFAULT):\n                 return False\n             if p.is_flag and p.default is False and ctx.params.get(p.name) is False:\n                 return False\n",
+          "log_excerpt": "ass\n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--b\", \"val\"])\n>       assert result.exit_code != 0\nE       assert 0 != 0\nE        +  where 0 = <Result okay>.exit_code\n\n/tests/test_feature_click_mutex_options.py:34: AssertionError\n____________________ test_default_values_ignored_for_mutex _____________________\n\n    def test_default_values_ignored_for_mutex():\n        @click.command()\n        @click.option(\"--a\", default=\"1\", mutex_group=\"g1\")\n        @click.option(\"--b\", default=\"2\", mutex_group=\"g1\")\n        def cli(a, b):\n            return f\"{a}-{b}\"\n        runner = CliRunner()\n        result = runner.invoke(cli, [], standalone_mode=False)\n>       assert result.return_value == \"1-2\"\nE       assert None == '1-2'\nE        +  where None = <Result UsageError(\"Options 'a' and 'b' are mutually exclusive\")>.return_value\n\n/tests/test_feature_click_mutex_options.py:65: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_mutex_options.py::test_requires_missing_dependency\nFAILED ../tests/test_feature_click_mutex_options.py::test_default_values_ignored_for_mutex\n2 failed, 10 passed in 0.30s"
+        },
+        {
+          "mutant_id": "M3_relational_flip",
+          "file_path": "src/click/core.py",
+          "operator": "relational_flip",
+          "description": "Flip comparison operator Is -> IsNot at line 1405",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1402,7 +1402,7 @@\n \n         def is_active(p: Option) -> bool:\n             source = ctx.get_parameter_source(p.name)\n-            if source is None or source == ParameterSource.DEFAULT:\n+            if (source is not None) or source == ParameterSource.DEFAULT:\n                 return False\n             if p.is_flag and p.default is False and ctx.params.get(p.name) is False:\n                 return False\n",
+          "log_excerpt": "ert result.exit_code != 0\nE       assert 0 != 0\nE        +  where 0 = <Result okay>.exit_code\n\n/tests/test_feature_click_mutex_options.py:75: AssertionError\n_____________________ test_mutex_group_with_three_options ______________________\n\n    def test_mutex_group_with_three_options():\n        @click.command()\n        @click.option(\"--a\", mutex_group=\"g1\")\n        @click.option(\"--b\", mutex_group=\"g1\")\n        @click.option(\"--c\", mutex_group=\"g1\")\n        def cli(a, b, c):\n            pass\n        runner = CliRunner()\n        result = runner.invoke(cli, [\"--a\", \"1\", \"--c\", \"3\"])\n>       assert result.exit_code != 0\nE       assert 0 != 0\nE        +  where 0 = <Result okay>.exit_code\n\n/tests/test_feature_click_mutex_options.py:120: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_mutex_options.py::test_mutex_group_conflict\nFAILED ../tests/test_feature_click_mutex_options.py::test_requires_missing_dependency\nFAILED ../tests/test_feature_click_mutex_options.py::test_env_var_source_awareness\nFAILED ../tests/test_feature_click_mutex_options.py::test_mutex_group_with_three_options\n4 failed, 8 passed in 0.35s"
+        }
+      ]
+    },
+    {
+      "task_id": "click_bytesize_type",
+      "initial_kill_rate": 1.0,
+      "final_kill_rate": 1.0,
+      "total_mutants": 3,
+      "killed_mutants": 3,
+      "hardening_rounds": 0,
+      "added_killing_tests": [],
+      "mutants": [
+        {
+          "mutant_id": "M1_condition_invert",
+          "file_path": "src/click/types.py",
+          "operator": "condition_invert",
+          "description": "Invert if-condition `min_bytes is not None and min_bytes < 0` at line 897",
+          "killed": true,
+          "exit_code": 2,
+          "diff_text": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -894,7 +894,7 @@\n         max_bytes: int | None = None, \n         binary: bool = False\n     ) -> None:\n-        if min_bytes is not None and min_bytes < 0:\n+        if not (min_bytes is not None and min_bytes < 0):\n             raise ValueError(\"min_bytes must be >= 0\")\n         if max_bytes is not None and max_bytes < 0:\n             raise ValueError(\"max_bytes must be >= 0\")\n",
+          "log_excerpt": "==================================== ERRORS ====================================\n_____________ ERROR collecting test_feature_click_bytesize_type.py _____________\n/tests/test_feature_click_bytesize_type.py:2: in <module>\n    import click\nsrc/click/__init__.py:10: in <module>\n    from .core import Argument as Argument\nsrc/click/core.py:23: in <module>\n    from . import types\nsrc/click/types.py:1522: in <module>\n    BYTESIZE: t.Final[ByteSize] = ByteSize()\n                                  ^^^^^^^^^^\nsrc/click/types.py:898: in __init__\n    raise ValueError(\"min_bytes must be >= 0\")\nE   ValueError: min_bytes must be >= 0\n=========================== short test summary info ============================\nERROR ../tests/test_feature_click_bytesize_type.py - ValueError: min_bytes mu...\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.25s"
+        },
+        {
+          "mutant_id": "M2_boolop_flip",
+          "file_path": "src/click/types.py",
+          "operator": "boolop_flip",
+          "description": "Flip boolean operator at line 897",
+          "killed": true,
+          "exit_code": 2,
+          "diff_text": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -894,7 +894,7 @@\n         max_bytes: int | None = None, \n         binary: bool = False\n     ) -> None:\n-        if min_bytes is not None and min_bytes < 0:\n+        if (min_bytes is not None or min_bytes < 0):\n             raise ValueError(\"min_bytes must be >= 0\")\n         if max_bytes is not None and max_bytes < 0:\n             raise ValueError(\"max_bytes must be >= 0\")\n",
+          "log_excerpt": "==================================== ERRORS ====================================\n_____________ ERROR collecting test_feature_click_bytesize_type.py _____________\n/tests/test_feature_click_bytesize_type.py:2: in <module>\n    import click\nsrc/click/__init__.py:10: in <module>\n    from .core import Argument as Argument\nsrc/click/core.py:23: in <module>\n    from . import types\nsrc/click/types.py:1522: in <module>\n    BYTESIZE: t.Final[ByteSize] = ByteSize()\n                                  ^^^^^^^^^^\nsrc/click/types.py:897: in __init__\n    if (min_bytes is not None or min_bytes < 0):\n                                 ^^^^^^^^^^^^^\nE   TypeError: '<' not supported between instances of 'NoneType' and 'int'\n=========================== short test summary info ============================\nERROR ../tests/test_feature_click_bytesize_type.py - TypeError: '<' not suppo...\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.34s"
+        },
+        {
+          "mutant_id": "M3_relational_flip",
+          "file_path": "src/click/types.py",
+          "operator": "relational_flip",
+          "description": "Flip comparison operator IsNot -> Is at line 897",
+          "killed": true,
+          "exit_code": 2,
+          "diff_text": "--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -894,7 +894,7 @@\n         max_bytes: int | None = None, \n         binary: bool = False\n     ) -> None:\n-        if min_bytes is not None and min_bytes < 0:\n+        if (min_bytes is None) and min_bytes < 0:\n             raise ValueError(\"min_bytes must be >= 0\")\n         if max_bytes is not None and max_bytes < 0:\n             raise ValueError(\"max_bytes must be >= 0\")\n",
+          "log_excerpt": "==================================== ERRORS ====================================\n_____________ ERROR collecting test_feature_click_bytesize_type.py _____________\n/tests/test_feature_click_bytesize_type.py:2: in <module>\n    import click\nsrc/click/__init__.py:10: in <module>\n    from .core import Argument as Argument\nsrc/click/core.py:23: in <module>\n    from . import types\nsrc/click/types.py:1522: in <module>\n    BYTESIZE: t.Final[ByteSize] = ByteSize()\n                                  ^^^^^^^^^^\nsrc/click/types.py:897: in __init__\n    if (min_bytes is None) and min_bytes < 0:\n                               ^^^^^^^^^^^^^\nE   TypeError: '<' not supported between instances of 'NoneType' and 'int'\n=========================== short test summary info ============================\nERROR ../tests/test_feature_click_bytesize_type.py - TypeError: '<' not suppo...\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.24s"
+        }
+      ]
+    },
+    {
+      "task_id": "click_help_sections",
+      "initial_kill_rate": 1.0,
+      "final_kill_rate": 1.0,
+      "total_mutants": 3,
+      "killed_mutants": 3,
+      "hardening_rounds": 0,
+      "added_killing_tests": [],
+      "mutants": [
+        {
+          "mutant_id": "M1_condition_invert",
+          "file_path": "src/click/core.py",
+          "operator": "condition_invert",
+          "description": "Invert if-condition `rv is not None and (not isinstance(param, Argument))` at line 1303",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1300,7 +1300,7 @@\n         for param in self.get_params(ctx):\n             rv = param.get_help_record(ctx)\n \n-            if rv is not None and not isinstance(param, Argument):\n+            if not (rv is not None and (not isinstance(param, Argument))):\n                 section = getattr(param, \"help_section\", None)\n                 sections.setdefault(section, []).append(rv)\n \n",
+          "log_excerpt": " 'Usage: cli [OPTIONS]\\n'\nE        +  where 'Usage: cli [OPTIONS]\\n' = <Result okay>.output\n\n/tests/test_feature_click_help_sections.py:112: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_basic_grouping\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_sections\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_mixed_with_default\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_hidden_option_exclusion\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_ordering_by_first_appearance\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_none_is_default\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_interaction_with_arguments\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_formatting_preservation\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_options_same_section\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_empty_string_as_header\n10 failed, 1 passed in 0.43s"
+        },
+        {
+          "mutant_id": "M2_relational_flip",
+          "file_path": "src/click/core.py",
+          "operator": "relational_flip",
+          "description": "Flip comparison operator Is -> IsNot at line 1308",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1305,7 +1305,7 @@\n                 sections.setdefault(section, []).append(rv)\n \n         for section, opts in sections.items():\n-            if section is None:\n+            if (section is not None):\n                 with formatter.section(_(\"Options\")):\n                     formatter.write_dl(opts)\n             else:\n",
+          "log_excerpt": "or: assert 0 == 1\nE        +  where 0 = <built-in method count of str object at 0x781f49108710>('Group')\nE        +    where <built-in method count of str object at 0x781f49108710> = 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --o1 TEXT  O1\\n  --o2 TEXT  O2\\n\\nNone:\\n  --help  Show this message and exit.\\n'.count\nE        +      where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --o1 TEXT  O1\\n  --o2 TEXT  O2\\n\\nNone:\\n  --help  Show this message and exit.\\n' = <Result okay>.output\n\n/tests/test_feature_click_help_sections.py:102: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_basic_grouping\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_sections\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_none_is_default\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_interaction_with_arguments\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_formatting_preservation\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_options_same_section\n6 failed, 5 passed in 0.30s"
+        },
+        {
+          "mutant_id": "M3_condition_invert",
+          "file_path": "src/click/core.py",
+          "operator": "condition_invert",
+          "description": "Invert if-condition `section is None` at line 1308",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1305,7 +1305,7 @@\n                 sections.setdefault(section, []).append(rv)\n \n         for section, opts in sections.items():\n-            if section is None:\n+            if not (section is None):\n                 with formatter.section(_(\"Options\")):\n                     formatter.write_dl(opts)\n             else:\n",
+          "log_excerpt": "or: assert 0 == 1\nE        +  where 0 = <built-in method count of str object at 0x7ea699060710>('Group')\nE        +    where <built-in method count of str object at 0x7ea699060710> = 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --o1 TEXT  O1\\n  --o2 TEXT  O2\\n\\nNone:\\n  --help  Show this message and exit.\\n'.count\nE        +      where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --o1 TEXT  O1\\n  --o2 TEXT  O2\\n\\nNone:\\n  --help  Show this message and exit.\\n' = <Result okay>.output\n\n/tests/test_feature_click_help_sections.py:102: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_basic_grouping\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_sections\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_none_is_default\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_interaction_with_arguments\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_formatting_preservation\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_options_same_section\n6 failed, 5 passed in 0.35s"
+        }
+      ]
+    }
+  ]
+}

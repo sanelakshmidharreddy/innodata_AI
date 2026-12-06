@@ -1,0 +1,45 @@
+[grade.py] p2p exit=0
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+................................................                         [100%]
+-------------------- generated xml file: /tmp/p2p_junit.xml --------------------
+192 passed in 1.11s
+
+[grade.py] f2p exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /app
+collecting ... collected 12 items
+
+::test_alias_invocation PASSED                                           [  8%]
+::test_alias_override PASSED                                             [ 16%]
+::test_collision_name_alias PASSED                                       [ 25%]
+::test_collision_alias_alias PASSED                                      [ 33%]
+::test_invalid_alias_whitespace PASSED                                   [ 41%]
+::test_help_output_format PASSED                                         [ 50%]
+::test_shell_completion_includes_aliases PASSED                          [ 58%]
+::test_hidden_command_hides_aliases PASSED                               [ 66%]
+::test_context_invoked_subcommand PASSED                                 [ 75%]
+::test_command_constructor_aliases PASSED                                [ 83%]
+::test_multiple_aliases PASSED                                           [ 91%]
+::test_get_command_resolution PASSED                                     [100%]
+
+==================================== PASSES ====================================
+-------------------- generated xml file: /tmp/f2p_junit.xml --------------------
+=========================== short test summary info ============================
+PASSED ::test_alias_invocation
+PASSED ::test_alias_override
+PASSED ::test_collision_name_alias
+PASSED ::test_collision_alias_alias
+PASSED ::test_invalid_alias_whitespace
+PASSED ::test_help_output_format
+PASSED ::test_shell_completion_includes_aliases
+PASSED ::test_hidden_command_hides_aliases
+PASSED ::test_context_invoked_subcommand
+PASSED ::test_command_constructor_aliases
+PASSED ::test_multiple_aliases
+PASSED ::test_get_command_resolution
+============================== 12 passed in 0.04s ==============================
+
+[grade.py] SUMMARY: {"task_id": "click_command_aliases", "p2p_passed": 192, "p2p_total": 192, "p2p_failed": 0, "f2p_passed": 12, "f2p_total": 12, "reward": 1.0}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_lifecycle_hooks"
+    },
+    "trial_name": "click_lifecycle_hooks__EQq7fSz",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_lifecycle_hooks_oracle\\2026-12-06__23-05-05",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "29f55019-8e66-466d-95e6-40a80027002d"
+}

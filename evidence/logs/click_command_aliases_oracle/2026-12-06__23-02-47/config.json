@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_command_aliases_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_command_aliases"
+        }
+    ]
+}

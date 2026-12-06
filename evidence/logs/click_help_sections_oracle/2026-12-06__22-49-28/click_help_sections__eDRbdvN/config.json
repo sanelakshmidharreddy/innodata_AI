@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_help_sections"
+    },
+    "trial_name": "click_help_sections__eDRbdvN",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_help_sections_oracle\\2026-12-06__22-49-28",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e02b695e-4627-4225-b717-55a8d70c1366"
+}

@@ -1,0 +1,89 @@
+[grade.py] p2p exit=0
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+................................................                         [100%]
+-------------------- generated xml file: /tmp/p2p_junit.xml --------------------
+192 passed in 0.98s
+
+[grade.py] f2p exit=1
+^^^^^
+E       AttributeError: 'Command' object has no attribute 'after_invoke'
+
+/tests/test_feature_click_lifecycle_hooks.py:54: AttributeError
+______________________ test_before_invoke_context_access _______________________
+
+    def test_before_invoke_context_access():
+        cmd = Command("test", callback=lambda: None)
+        ctx_info = []
+>       cmd.before_invoke(lambda ctx: ctx_info.append(ctx.info_name))
+        ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Command' object has no attribute 'before_invoke'
+
+/tests/test_feature_click_lifecycle_hooks.py:62: AttributeError
+_______________________ test_after_invoke_context_access _______________________
+
+    def test_after_invoke_context_access():
+        cmd = Command("test", callback=lambda: "val")
+        ctx_info = []
+>       cmd.after_invoke(lambda ctx, res: ctx_info.append(ctx.info_name))
+        ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Command' object has no attribute 'after_invoke'
+
+/tests/test_feature_click_lifecycle_hooks.py:69: AttributeError
+__________________________ test_group_hooks_execution __________________________
+
+    def test_group_hooks_execution():
+        group = Group("grp", callback=lambda: "group", invoke_without_command=True)
+        called = []
+>       group.before_invoke(lambda ctx: called.append("before"))
+        ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Group' object has no attribute 'before_invoke'
+
+/tests/test_feature_click_lifecycle_hooks.py:76: AttributeError
+_____________________ test_before_invoke_decorator_syntax ______________________
+
+    def test_before_invoke_decorator_syntax():
+        cmd = Command("test", callback=lambda: "ok")
+>       @cmd.before_invoke
+         ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Command' object has no attribute 'before_invoke'
+
+/tests/test_feature_click_lifecycle_hooks.py:83: AttributeError
+______________________ test_after_invoke_decorator_syntax ______________________
+
+    def test_after_invoke_decorator_syntax():
+        cmd = Command("test", callback=lambda: 5)
+>       @cmd.after_invoke
+         ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Command' object has no attribute 'after_invoke'
+
+/tests/test_feature_click_lifecycle_hooks.py:92: AttributeError
+______________ test_hooks_interaction_with_standalone_mode_false _______________
+
+runner = <click.testing.CliRunner object at 0x778290377950>
+
+    def test_hooks_interaction_with_standalone_mode_false(runner):
+        cmd = Command("test", callback=lambda: "final")
+>       cmd.after_invoke(lambda ctx, res: "transformed")
+        ^^^^^^^^^^^^^^^^
+E       AttributeError: 'Command' object has no attribute 'after_invoke'
+
+/tests/test_feature_click_lifecycle_hooks.py:100: AttributeError
+-------------------- generated xml file: /tmp/f2p_junit.xml --------------------
+=========================== short test summary info ============================
+FAILED ::test_before_invoke_registration_and_execution - AttributeError: 'Com...
+FAILED ::test_after_invoke_registration_and_execution - AttributeError: 'Comm...
+FAILED ::test_before_invoke_fifo_order - AttributeError: 'Command' object has...
+FAILED ::test_after_invoke_fifo_order - AttributeError: 'Command' object has ...
+FAILED ::test_after_invoke_result_transformation - AttributeError: 'Command' ...
+FAILED ::test_after_invoke_no_transformation_on_none - AttributeError: 'Comma...
+FAILED ::test_after_invoke_skipped_on_exception - AttributeError: 'Command' o...
+FAILED ::test_before_invoke_context_access - AttributeError: 'Command' object...
+FAILED ::test_after_invoke_context_access - AttributeError: 'Command' object ...
+FAILED ::test_group_hooks_execution - AttributeError: 'Group' object has no a...
+FAILED ::test_before_invoke_decorator_syntax - AttributeError: 'Command' obje...
+FAILED ::test_after_invoke_decorator_syntax - AttributeError: 'Command' objec...
+FAILED ::test_hooks_interaction_with_standalone_mode_false - AttributeError: ...
+============================== 13 failed in 0.09s ==============================
+
+[grade.py] SUMMARY: {"task_id": "click_lifecycle_hooks", "p2p_passed": 192, "p2p_total": 192, "p2p_failed": 0, "f2p_passed": 0, "f2p_total": 13, "reward": 0.0}

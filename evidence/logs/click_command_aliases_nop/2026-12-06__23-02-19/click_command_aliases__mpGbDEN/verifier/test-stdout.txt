@@ -1,0 +1,96 @@
+[grade.py] p2p exit=0
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+................................................                         [100%]
+-------------------- generated xml file: /tmp/p2p_junit.xml --------------------
+192 passed in 1.04s
+
+[grade.py] f2p exit=1
+___ test_command_constructor_aliases _______________________
+
+    def test_command_constructor_aliases():
+>       cmd = click.Command('target', callback=lambda: None, aliases=['a1'])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+/tests/test_feature_click_command_aliases.py:84: TypeError
+____________________________ test_multiple_aliases _____________________________
+
+    def test_multiple_aliases():
+        @click.group()
+        def cli(): pass
+>       @cli.command(aliases=['a1', 'a2'])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature_click_command_aliases.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_multiple_aliases.<locals>.target at 0x77dd32092d40>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+_________________________ test_get_command_resolution __________________________
+
+    def test_get_command_resolution():
+        @click.group()
+        def cli(): pass
+        cmd = click.Command('target', callback=lambda: None)
+>       cli.add_command(cmd, aliases=['alias'])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+/tests/test_feature_click_command_aliases.py:100: TypeError
+-------------------- generated xml file: /tmp/f2p_junit.xml --------------------
+=========================== short test summary info ============================
+FAILED ::test_alias_invocation - TypeError: Command.__init__() got an unexpec...
+FAILED ::test_alias_override - TypeError: Command.__init__() got an unexpecte...
+FAILED ::test_collision_name_alias - TypeError: Group.add_command() got an un...
+FAILED ::test_collision_alias_alias - TypeError: Group.add_command() got an u...
+FAILED ::test_invalid_alias_whitespace - TypeError: Group.add_command() got a...
+FAILED ::test_help_output_format - TypeError: Group.add_command() got an unex...
+FAILED ::test_shell_completion_includes_aliases - TypeError: Group.add_comman...
+FAILED ::test_hidden_command_hides_aliases - TypeError: Group.add_command() g...
+FAILED ::test_context_invoked_subcommand - TypeError: Command.__init__() got ...
+FAILED ::test_command_constructor_aliases - TypeError: Command.__init__() got...
+FAILED ::test_multiple_aliases - TypeError: Command.__init__() got an unexpec...
+FAILED ::test_get_command_resolution - TypeError: Group.add_command() got an ...
+============================== 12 failed in 0.15s ==============================
+
+[grade.py] SUMMARY: {"task_id": "click_command_aliases", "p2p_passed": 192, "p2p_total": 192, "p2p_failed": 0, "f2p_passed": 0, "f2p_total": 12, "reward": 0.0}

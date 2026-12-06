@@ -1,0 +1,100 @@
+[grade.py] p2p exit=0
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+................................................                         [100%]
+-------------------- generated xml file: /tmp/p2p_junit.xml --------------------
+192 passed in 0.94s
+
+[grade.py] f2p exit=1
+    allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+___________________ test_help_section_empty_string_as_header ___________________
+
+runner = <click.testing.CliRunner object at 0x770b799a17f0>
+
+    def test_help_section_empty_string_as_header(runner):
+        @click.command()
+>       @click.option('--opt', help_section='', help='Opt')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature_click_help_sections.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x770b799a1970>
+param_decls = ('--opt',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Opt', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_section': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_section'
+
+src/click/core.py:3004: TypeError
+-------------------- generated xml file: /tmp/f2p_junit.xml --------------------
+=========================== short test summary info ============================
+FAILED ::test_help_section_basic_grouping - TypeError: Parameter.__init__() g...
+FAILED ::test_help_section_multiple_sections - TypeError: Parameter.__init__(...
+FAILED ::test_help_section_mixed_with_default - TypeError: Parameter.__init__...
+FAILED ::test_help_section_hidden_option_exclusion - TypeError: Parameter.__i...
+FAILED ::test_help_section_suppress_empty_section - TypeError: Parameter.__in...
+FAILED ::test_help_section_ordering_by_first_appearance - TypeError: Paramete...
+FAILED ::test_help_section_none_is_default - TypeError: Parameter.__init__() ...
+FAILED ::test_help_section_interaction_with_arguments - TypeError: Parameter....
+FAILED ::test_help_section_formatting_preservation - TypeError: Parameter.__i...
+FAILED ::test_help_section_multiple_options_same_section - TypeError: Paramet...
+FAILED ::test_help_section_empty_string_as_header - TypeError: Parameter.__in...
+============================== 11 failed in 0.42s ==============================
+
+[grade.py] SUMMARY: {"task_id": "click_help_sections", "p2p_passed": 192, "p2p_total": 192, "p2p_failed": 0, "f2p_passed": 0, "f2p_total": 11, "reward": 0.0}

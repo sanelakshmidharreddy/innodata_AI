@@ -1,0 +1,289 @@
+{
+  "repository": "pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "total_tasks": 5,
+  "unique_subsystems": 5,
+  "all_upstream_absent": true,
+  "tasks": [
+    {
+      "task_id": "click_mutex_options",
+      "subsystem": "Parameter Constraint Engine",
+      "title": "Mutually Exclusive Option Groups & Conditional Option Requirements",
+      "target_files": [
+        "src/click/core.py",
+        "src/click/decorators.py"
+      ],
+      "required_public_api": [
+        "Option(..., mutex_group: str | None = None, requires: cabc.Sequence[str] | None = None)",
+        "@click.option(..., mutex_group=..., requires=...)",
+        "click.UsageError raised on mutex conflict or missing required dependency",
+        "ParameterSource.DEFAULT values excluded from conflict/satisfaction"
+      ],
+      "upstream_guard": {
+        "task_id": "click_mutex_options",
+        "upstream_absent": true,
+        "collisions": [],
+        "checks": [
+          {
+            "kind": "param",
+            "target": "Option",
+            "name": "mutex_group",
+            "method": "__init__",
+            "exists_upstream": false
+          },
+          {
+            "kind": "param",
+            "target": "Option",
+            "name": "requires",
+            "method": "__init__",
+            "exists_upstream": false
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "click_bytesize_type",
+      "subsystem": "Custom Type Conversion System",
+      "title": "ByteSize ParamType with Decimal/IEC Units and Bounds Validation",
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "required_public_api": [
+        "class click.ByteSize(ParamType)",
+        "ByteSize(min_bytes: int | None = None, max_bytes: int | None = None, binary: bool = False)",
+        "ByteSize.convert(value, param, ctx) -> int",
+        "click.ByteSize exported in click.__all__ / click.__init__"
+      ],
+      "upstream_guard": {
+        "task_id": "click_bytesize_type",
+        "upstream_absent": true,
+        "collisions": [],
+        "checks": [
+          {
+            "kind": "class",
+            "target": "ByteSize",
+            "name": "ByteSize",
+            "method": null,
+            "exists_upstream": false
+          },
+          {
+            "kind": "export",
+            "target": "click",
+            "name": "ByteSize",
+            "method": null,
+            "exists_upstream": false
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "click_help_sections",
+      "subsystem": "Help Formatting & Presentation",
+      "title": "Declarative Option Grouping into Named Help Sections",
+      "target_files": [
+        "src/click/core.py",
+        "src/click/formatting.py"
+      ],
+      "required_public_api": [
+        "Option(..., help_section: str | None = None)",
+        "@click.option(..., help_section=...)",
+        "Command.format_options(ctx, formatter) grouping by help_section"
+      ],
+      "upstream_guard": {
+        "task_id": "click_help_sections",
+        "upstream_absent": true,
+        "collisions": [],
+        "checks": [
+          {
+            "kind": "param",
+            "target": "Option",
+            "name": "help_section",
+            "method": "__init__",
+            "exists_upstream": false
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "click_command_aliases",
+      "subsystem": "Command Dispatch & Shell Completion",
+      "title": "Native Command Aliases in Group Dispatch, Help, and Shell Completion",
+      "target_files": [
+        "src/click/core.py",
+        "src/click/shell_completion.py"
+      ],
+      "required_public_api": [
+        "Command(..., aliases: cabc.Sequence[str] | None = None)",
+        "Group.add_command(cmd, name=None, *, aliases=None) or Command.aliases preserved",
+        "Group.get_command(ctx, cmd_name) resolves aliases",
+        "ValueError on duplicate command name / alias collision",
+        "Group.format_commands() and Group.shell_complete() include aliases"
+      ],
+      "upstream_guard": {
+        "task_id": "click_command_aliases",
+        "upstream_absent": true,
+        "collisions": [],
+        "checks": [
+          {
+            "kind": "param",
+            "target": "Command",
+            "name": "aliases",
+            "method": "__init__",
+            "exists_upstream": false
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "click_lifecycle_hooks",
+      "subsystem": "Execution Lifecycle & Testing Observability",
+      "title": "Command Execution Lifecycle Hooks (before_invoke / after_invoke)",
+      "target_files": [
+        "src/click/core.py",
+        "src/click/testing.py"
+      ],
+      "required_public_api": [
+        "Command.before_invoke(func) decorator/method",
+        "Command.after_invoke(func) decorator/method",
+        "before_invoke receives (ctx) in FIFO order before callback",
+        "after_invoke receives (ctx, result) in FIFO order after callback; non-None return transforms result"
+      ],
+      "upstream_guard": {
+        "task_id": "click_lifecycle_hooks",
+        "upstream_absent": true,
+        "collisions": [],
+        "checks": [
+          {
+            "kind": "method",
+            "target": "Command",
+            "name": "before_invoke",
+            "method": null,
+            "exists_upstream": false
+          },
+          {
+            "kind": "method",
+            "target": "Command",
+            "name": "after_invoke",
+            "method": null,
+            "exists_upstream": false
+          }
+        ]
+      }
+    }
+  ],
+  "pairwise_diversity": [
+    {
+      "pair": [
+        "click_mutex_options",
+        "click_bytesize_type"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    },
+    {
+      "pair": [
+        "click_mutex_options",
+        "click_help_sections"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [
+        "src/click/core.py"
+      ],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    },
+    {
+      "pair": [
+        "click_mutex_options",
+        "click_command_aliases"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [
+        "src/click/core.py"
+      ],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    },
+    {
+      "pair": [
+        "click_mutex_options",
+        "click_lifecycle_hooks"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [
+        "src/click/core.py"
+      ],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    },
+    {
+      "pair": [
+        "click_bytesize_type",
+        "click_help_sections"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    },
+    {
+      "pair": [
+        "click_bytesize_type",
+        "click_command_aliases"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    },
+    {
+      "pair": [
+        "click_bytesize_type",
+        "click_lifecycle_hooks"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    },
+    {
+      "pair": [
+        "click_help_sections",
+        "click_command_aliases"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [
+        "src/click/core.py"
+      ],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    },
+    {
+      "pair": [
+        "click_help_sections",
+        "click_lifecycle_hooks"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [
+        "src/click/core.py"
+      ],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    },
+    {
+      "pair": [
+        "click_command_aliases",
+        "click_lifecycle_hooks"
+      ],
+      "disjoint_subsystems": true,
+      "shared_target_files": [
+        "src/click/core.py"
+      ],
+      "shared_api_keywords": [],
+      "behavioral_overlap_score": 0
+    }
+  ]
+}

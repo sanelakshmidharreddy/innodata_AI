@@ -1,0 +1,120 @@
+[grade.py] p2p exit=0
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+................................................                         [100%]
+-------------------- generated xml file: /tmp/p2p_junit.xml --------------------
+192 passed in 0.96s
+
+[grade.py] f2p exit=1
+n(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: ByteSize
+
+src/click/__init__.py:144: AttributeError
+__________________________ test_bytesize_large_units ___________________________
+
+    def test_bytesize_large_units():
+        """Test PB and PiB units."""
+>       bs = click.ByteSize()
+             ^^^^^^^^^^^^^^
+
+/tests/test_feature_click_bytesize_type.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'ByteSize'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: ByteSize
+
+src/click/__init__.py:144: AttributeError
+-------------------- generated xml file: /tmp/f2p_junit.xml --------------------
+=========================== short test summary info ============================
+FAILED ::test_bytesize_basic_parsing - AttributeError: ByteSize
+FAILED ::test_bytesize_binary_mode - AttributeError: ByteSize
+FAILED ::test_bytesize_rounding - AttributeError: ByteSize
+FAILED ::test_bytesize_init_validation - AttributeError: ByteSize
+FAILED ::test_bytesize_range_validation - AttributeError: ByteSize
+FAILED ::test_bytesize_invalid_inputs - AttributeError: ByteSize
+FAILED ::test_bytesize_integer_input - AttributeError: ByteSize
+FAILED ::test_bytesize_cli_integration - AttributeError: ByteSize
+FAILED ::test_bytesize_help_metavar - AttributeError: ByteSize
+FAILED ::test_bytesize_to_info_dict - AttributeError: ByteSize
+FAILED ::test_bytesize_case_insensitivity - AttributeError: ByteSize
+FAILED ::test_bytesize_large_units - AttributeError: ByteSize
+12 failed in 0.11s
+
+[grade.py] SUMMARY: {"task_id": "click_bytesize_type", "p2p_passed": 192, "p2p_total": 192, "p2p_failed": 0, "f2p_passed": 0, "f2p_total": 12, "reward": 0.0}

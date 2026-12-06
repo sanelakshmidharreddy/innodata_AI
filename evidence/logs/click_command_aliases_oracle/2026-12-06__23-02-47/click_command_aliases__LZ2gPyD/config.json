@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_command_aliases"
+    },
+    "trial_name": "click_command_aliases__LZ2gPyD",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_command_aliases_oracle\\2026-12-06__23-02-47",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a65dd495-c431-4b1d-b798-b3396d3c8956"
+}

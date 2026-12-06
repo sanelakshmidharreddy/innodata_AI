@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-06__22-46-07",
+    "jobs_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_mutex_options_nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_mutex_options"
+        }
+    ]
+}

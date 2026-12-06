@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_bytesize_type"
+    },
+    "trial_name": "click_bytesize_type__iuHazyh",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_bytesize_type_nop\\2026-12-06__22-27-07",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "70c41233-804b-4a12-9dbd-9f4bc16346df"
+}

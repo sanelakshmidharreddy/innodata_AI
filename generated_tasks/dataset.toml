@@ -1,0 +1,34 @@
+schema_version = "1.0"
+
+[dataset]
+name = "thrones/innodata-click-task-factory"
+version = "0.1.0"
+description = "Automated Harbor v0.25.x Track 1 Coding Task Factory benchmark for https://github.com/pallets/click @ cf19179"
+keywords = ["harbor", "coding-task-factory", "pallets-click", "innodata-2026"]
+
+[[tasks]]
+name = "thrones/click_bytesize_type"
+digest = "sha256:5782986051e464b855ec9292d2655d2c9e48a496330305a817a8f962aab4996d"
+
+[[tasks]]
+name = "thrones/click_command_aliases"
+digest = "sha256:a46a2cc003261853f759e5d4b871409b0200fa1b42f3f2d549dac2eb88026e7b"
+
+[[tasks]]
+name = "thrones/click_help_sections"
+digest = "sha256:605c32cf7e3b29c240b8b0a7f41e6e66ef6ed807984b561bde0b6d3c66332274"
+
+[[tasks]]
+name = "thrones/click_lifecycle_hooks"
+digest = "sha256:46b6e58bdcd452720cd92e28574605f8bfead5b8a8618222dab3778ec9b84e92"
+
+[[tasks]]
+name = "thrones/click_mutex_options"
+digest = "sha256:e95b9f0a3ff2fbe7690cbc95f07bac20a82900562118e8974227e041e4c3c35f"
+
+[metadata]
+repository = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]

@@ -1,0 +1,14 @@
+[
+  "tests/test_feature_click_mutex_options.py::test_mutex_group_conflict",
+  "tests/test_feature_click_mutex_options.py::test_mutex_group_no_conflict",
+  "tests/test_feature_click_mutex_options.py::test_requires_missing_dependency",
+  "tests/test_feature_click_mutex_options.py::test_requires_satisfied_dependency",
+  "tests/test_feature_click_mutex_options.py::test_requires_by_flag_name",
+  "tests/test_feature_click_mutex_options.py::test_default_values_ignored_for_mutex",
+  "tests/test_feature_click_mutex_options.py::test_env_var_source_awareness",
+  "tests/test_feature_click_mutex_options.py::test_help_output_not_interfered",
+  "tests/test_feature_click_mutex_options.py::test_flag_is_active_only_if_set",
+  "tests/test_feature_click_mutex_options.py::test_multiple_requires_chain",
+  "tests/test_feature_click_mutex_options.py::test_mutex_group_with_three_options",
+  "tests/test_feature_click_mutex_options.py::test_requires_with_multiple_dependencies"
+]

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_bytesize_type"
+    },
+    "trial_name": "click_bytesize_type__WGSXFzt",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_bytesize_type_oracle\\2026-12-06__22-27-32",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "07f75262-93ca-4ad0-b5ff-795e095529b7"
+}

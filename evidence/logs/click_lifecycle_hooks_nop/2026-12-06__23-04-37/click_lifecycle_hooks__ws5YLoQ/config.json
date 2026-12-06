@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_lifecycle_hooks"
+    },
+    "trial_name": "click_lifecycle_hooks__ws5YLoQ",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_lifecycle_hooks_nop\\2026-12-06__23-04-37",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "e7c8b3bf-8496-45c0-b02f-a5cec2b892a4"
+}

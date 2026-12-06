@@ -1,0 +1,15 @@
+[
+  "tests/test_feature_click_lifecycle_hooks.py::test_before_invoke_registration_and_execution",
+  "tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_registration_and_execution",
+  "tests/test_feature_click_lifecycle_hooks.py::test_before_invoke_fifo_order",
+  "tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_fifo_order",
+  "tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_result_transformation",
+  "tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_no_transformation_on_none",
+  "tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_skipped_on_exception",
+  "tests/test_feature_click_lifecycle_hooks.py::test_before_invoke_context_access",
+  "tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_context_access",
+  "tests/test_feature_click_lifecycle_hooks.py::test_group_hooks_execution",
+  "tests/test_feature_click_lifecycle_hooks.py::test_before_invoke_decorator_syntax",
+  "tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_decorator_syntax",
+  "tests/test_feature_click_lifecycle_hooks.py::test_hooks_interaction_with_standalone_mode_false"
+]

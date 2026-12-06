@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_mutex_options"
+    },
+    "trial_name": "click_mutex_options__kxwYsWg",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_mutex_options_oracle\\2026-12-06__22-46-34",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "db84c736-be14-4baa-982c-dd0489cc5319"
+}

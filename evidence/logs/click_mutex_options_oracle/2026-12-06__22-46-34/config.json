@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-06__22-46-34",
+    "jobs_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_mutex_options_oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_mutex_options"
+        }
+    ]
+}

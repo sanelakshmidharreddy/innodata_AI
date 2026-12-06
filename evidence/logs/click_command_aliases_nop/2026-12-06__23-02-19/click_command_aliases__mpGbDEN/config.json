@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_command_aliases"
+    },
+    "trial_name": "click_command_aliases__mpGbDEN",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_command_aliases_nop\\2026-12-06__23-02-19",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "361986d6-136a-461b-bc73-a162cb734766"
+}

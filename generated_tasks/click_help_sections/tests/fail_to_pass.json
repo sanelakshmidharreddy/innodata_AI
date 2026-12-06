@@ -1,0 +1,13 @@
+[
+  "tests/test_feature_click_help_sections.py::test_help_section_basic_grouping",
+  "tests/test_feature_click_help_sections.py::test_help_section_multiple_sections",
+  "tests/test_feature_click_help_sections.py::test_help_section_mixed_with_default",
+  "tests/test_feature_click_help_sections.py::test_help_section_hidden_option_exclusion",
+  "tests/test_feature_click_help_sections.py::test_help_section_suppress_empty_section",
+  "tests/test_feature_click_help_sections.py::test_help_section_ordering_by_first_appearance",
+  "tests/test_feature_click_help_sections.py::test_help_section_none_is_default",
+  "tests/test_feature_click_help_sections.py::test_help_section_interaction_with_arguments",
+  "tests/test_feature_click_help_sections.py::test_help_section_formatting_preservation",
+  "tests/test_feature_click_help_sections.py::test_help_section_multiple_options_same_section",
+  "tests/test_feature_click_help_sections.py::test_help_section_empty_string_as_header"
+]

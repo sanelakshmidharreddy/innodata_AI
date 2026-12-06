@@ -1,0 +1,47 @@
+[grade.py] p2p exit=0
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+................................................                         [100%]
+-------------------- generated xml file: /tmp/p2p_junit.xml --------------------
+192 passed in 0.99s
+
+[grade.py] f2p exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /app
+collecting ... collected 13 items
+
+::test_before_invoke_registration_and_execution PASSED                   [  7%]
+::test_after_invoke_registration_and_execution PASSED                    [ 15%]
+::test_before_invoke_fifo_order PASSED                                   [ 23%]
+::test_after_invoke_fifo_order PASSED                                    [ 30%]
+::test_after_invoke_result_transformation PASSED                         [ 38%]
+::test_after_invoke_no_transformation_on_none PASSED                     [ 46%]
+::test_after_invoke_skipped_on_exception PASSED                          [ 53%]
+::test_before_invoke_context_access PASSED                               [ 61%]
+::test_after_invoke_context_access PASSED                                [ 69%]
+::test_group_hooks_execution PASSED                                      [ 76%]
+::test_before_invoke_decorator_syntax PASSED                             [ 84%]
+::test_after_invoke_decorator_syntax PASSED                              [ 92%]
+::test_hooks_interaction_with_standalone_mode_false PASSED               [100%]
+
+==================================== PASSES ====================================
+-------------------- generated xml file: /tmp/f2p_junit.xml --------------------
+=========================== short test summary info ============================
+PASSED ::test_before_invoke_registration_and_execution
+PASSED ::test_after_invoke_registration_and_execution
+PASSED ::test_before_invoke_fifo_order
+PASSED ::test_after_invoke_fifo_order
+PASSED ::test_after_invoke_result_transformation
+PASSED ::test_after_invoke_no_transformation_on_none
+PASSED ::test_after_invoke_skipped_on_exception
+PASSED ::test_before_invoke_context_access
+PASSED ::test_after_invoke_context_access
+PASSED ::test_group_hooks_execution
+PASSED ::test_before_invoke_decorator_syntax
+PASSED ::test_after_invoke_decorator_syntax
+PASSED ::test_hooks_interaction_with_standalone_mode_false
+============================== 13 passed in 0.03s ==============================
+
+[grade.py] SUMMARY: {"task_id": "click_lifecycle_hooks", "p2p_passed": 192, "p2p_total": 192, "p2p_failed": 0, "f2p_passed": 13, "f2p_total": 13, "reward": 1.0}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_help_sections"
+    },
+    "trial_name": "click_help_sections__yCVk3ta",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\evidence\\logs\\click_help_sections_nop\\2026-12-06__22-49-02",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4261cd57-92ae-4830-82b2-8cf4058e361d"
+}

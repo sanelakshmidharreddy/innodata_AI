@@ -1,0 +1,100 @@
+[grade.py] p2p exit=0
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+................................................                         [100%]
+-------------------- generated xml file: /tmp/p2p_junit.xml --------------------
+192 passed in 0.95s
+
+[grade.py] f2p exit=1
+e: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'mutex_group'
+
+src/click/core.py:3004: TypeError
+___________________ test_requires_with_multiple_dependencies ___________________
+
+    def test_requires_with_multiple_dependencies():
+        @click.command()
+        @click.option("--a")
+        @click.option("--b")
+>       @click.option("--c", requires=["a", "b"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/test_feature_click_mutex_options.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7b9b7efd4c50>
+param_decls = ('--c',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'requires': ['a', 'b']}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+>       super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+            deprecated=deprecated,
+            help=help,
+            **attrs,
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+
+src/click/core.py:3004: TypeError
+-------------------- generated xml file: /tmp/f2p_junit.xml --------------------
+=========================== short test summary info ============================
+FAILED ::test_mutex_group_conflict - TypeError: Parameter.__init__() got an u...
+FAILED ::test_mutex_group_no_conflict - TypeError: Parameter.__init__() got a...
+FAILED ::test_requires_missing_dependency - TypeError: Parameter.__init__() g...
+FAILED ::test_requires_satisfied_dependency - TypeError: Parameter.__init__()...
+FAILED ::test_requires_by_flag_name - TypeError: Parameter.__init__() got an ...
+FAILED ::test_default_values_ignored_for_mutex - TypeError: Parameter.__init_...
+FAILED ::test_env_var_source_awareness - TypeError: Parameter.__init__() got ...
+FAILED ::test_help_output_not_interfered - TypeError: Parameter.__init__() go...
+FAILED ::test_flag_is_active_only_if_set - TypeError: Parameter.__init__() go...
+FAILED ::test_multiple_requires_chain - TypeError: Parameter.__init__() got a...
+FAILED ::test_mutex_group_with_three_options - TypeError: Parameter.__init__(...
+FAILED ::test_requires_with_multiple_dependencies - TypeError: Parameter.__in...
+============================== 12 failed in 0.42s ==============================
+
+[grade.py] SUMMARY: {"task_id": "click_mutex_options", "p2p_passed": 192, "p2p_total": 192, "p2p_failed": 0, "f2p_passed": 0, "f2p_total": 12, "reward": 0.0}
