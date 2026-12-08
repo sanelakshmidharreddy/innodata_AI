@@ -48,8 +48,8 @@ type .\evidence\logs\click_bytesize_type_lint.log
 ```powershell
 harbor run -p .\generated_tasks\click_bytesize_type -a nop -k 1 -o .\evidence\logs\demo_nop --no-delete -y
 harbor run -p .\generated_tasks\click_bytesize_type -a oracle -k 1 -o .\evidence\logs\demo_oracle --no-delete -y
-type .\evidence\logs\demo_nop\*\*\reward.txt
-type .\evidence\logs\demo_oracle\*\*\reward.txt
+type .\evidence\logs\demo_nop\*\*\verifier\reward.txt
+type .\evidence\logs\demo_oracle\*\*\verifier\reward.txt
 ```
 
 ---
@@ -63,7 +63,7 @@ type .\evidence\logs\demo_oracle\*\*\reward.txt
 
 **Command 4 — Show mutation and consolidated 5-task evidence:**
 ```powershell
-python -c "import json; m=json.load(open('evidence/mutation_report.json')); print('tasks=',len(m['tasks'])); [print(t['task_id'], f\"{t['killed_mutants']}/{t['total_mutants']}\") for t in m['tasks']]"
+python -c "import json;m=json.load(open('evidence/mutation_report.json'));print('tasks',len(m['tasks']));[print(t['task_id'],str(t['killed_mutants'])+'/'+str(t['total_mutants'])) for t in m['tasks']]"
 type .\evidence\validation_report.md
 type .\generated_tasks\dataset.toml
 ```
