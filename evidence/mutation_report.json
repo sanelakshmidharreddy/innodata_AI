@@ -124,6 +124,88 @@
           "log_excerpt": "or: assert 0 == 1\nE        +  where 0 = <built-in method count of str object at 0x7ea699060710>('Group')\nE        +    where <built-in method count of str object at 0x7ea699060710> = 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --o1 TEXT  O1\\n  --o2 TEXT  O2\\n\\nNone:\\n  --help  Show this message and exit.\\n'.count\nE        +      where 'Usage: cli [OPTIONS]\\n\\nOptions:\\n  --o1 TEXT  O1\\n  --o2 TEXT  O2\\n\\nNone:\\n  --help  Show this message and exit.\\n' = <Result okay>.output\n\n/tests/test_feature_click_help_sections.py:102: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_basic_grouping\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_sections\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_none_is_default\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_interaction_with_arguments\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_formatting_preservation\nFAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_options_same_section\n6 failed, 5 passed in 0.35s"
         }
       ]
+    },
+    {
+      "task_id": "click_command_aliases",
+      "initial_kill_rate": 1.0,
+      "final_kill_rate": 1.0,
+      "total_mutants": 3,
+      "killed_mutants": 3,
+      "hardening_rounds": 0,
+      "added_killing_tests": [],
+      "mutants": [
+        {
+          "mutant_id": "M1_condition_invert",
+          "file_path": "src/click/core.py",
+          "operator": "condition_invert",
+          "description": "Invert if-condition `aliases is not None` at line 1815",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1812,7 +1812,7 @@\n         if name is None:\n             raise TypeError(\"Command has no name.\")\n \n-        if aliases is not None:\n+        if not (aliases is not None):\n             cmd.aliases = list(aliases)\n \n         for alias in [name] + cmd.aliases:\n",
+          "log_excerpt": "AssertionError: assert None is <Command target>\nE        +  where None = get_command(<click.core.Context object at 0x73d5f414eb70>, 'alias')\nE        +    where get_command = <Group cli>.get_command\n\n/tests/test_feature_click_command_aliases.py:102: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_command_aliases.py::test_alias_invocation\nFAILED ../tests/test_feature_click_command_aliases.py::test_alias_override - ...\nFAILED ../tests/test_feature_click_command_aliases.py::test_collision_name_alias\nFAILED ../tests/test_feature_click_command_aliases.py::test_collision_alias_alias\nFAILED ../tests/test_feature_click_command_aliases.py::test_invalid_alias_whitespace\nFAILED ../tests/test_feature_click_command_aliases.py::test_help_output_format\nFAILED ../tests/test_feature_click_command_aliases.py::test_shell_completion_includes_aliases\nFAILED ../tests/test_feature_click_command_aliases.py::test_context_invoked_subcommand\nFAILED ../tests/test_feature_click_command_aliases.py::test_multiple_aliases\nFAILED ../tests/test_feature_click_command_aliases.py::test_get_command_resolution\n10 failed, 2 passed in 0.89s"
+        },
+        {
+          "mutant_id": "M2_relational_flip",
+          "file_path": "src/click/core.py",
+          "operator": "relational_flip",
+          "description": "Flip comparison operator IsNot -> Is at line 1815",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1812,7 +1812,7 @@\n         if name is None:\n             raise TypeError(\"Command has no name.\")\n \n-        if aliases is not None:\n+        if (aliases is None):\n             cmd.aliases = list(aliases)\n \n         for alias in [name] + cmd.aliases:\n",
+          "log_excerpt": "AssertionError: assert None is <Command target>\nE        +  where None = get_command(<click.core.Context object at 0x7c9393cdb5c0>, 'alias')\nE        +    where get_command = <Group cli>.get_command\n\n/tests/test_feature_click_command_aliases.py:102: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_command_aliases.py::test_alias_invocation\nFAILED ../tests/test_feature_click_command_aliases.py::test_alias_override - ...\nFAILED ../tests/test_feature_click_command_aliases.py::test_collision_name_alias\nFAILED ../tests/test_feature_click_command_aliases.py::test_collision_alias_alias\nFAILED ../tests/test_feature_click_command_aliases.py::test_invalid_alias_whitespace\nFAILED ../tests/test_feature_click_command_aliases.py::test_help_output_format\nFAILED ../tests/test_feature_click_command_aliases.py::test_shell_completion_includes_aliases\nFAILED ../tests/test_feature_click_command_aliases.py::test_context_invoked_subcommand\nFAILED ../tests/test_feature_click_command_aliases.py::test_multiple_aliases\nFAILED ../tests/test_feature_click_command_aliases.py::test_get_command_resolution\n10 failed, 2 passed in 0.89s"
+        },
+        {
+          "mutant_id": "M3_boolop_flip",
+          "file_path": "src/click/core.py",
+          "operator": "boolop_flip",
+          "description": "Flip boolean operator at line 1819",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1816,7 +1816,7 @@\n             cmd.aliases = list(aliases)\n \n         for alias in [name] + cmd.aliases:\n-            if not alias or alias.isspace():\n+            if (not alias and alias.isspace()):\n                 raise ValueError(f\"Command alias {alias!r} cannot be empty.\")\n             if alias in self.commands:\n                 raise ValueError(f\"Command {alias!r} is already defined.\")\n",
+          "log_excerpt": "....F.......                                                             [100%]\n=================================== FAILURES ===================================\n________________________ test_invalid_alias_whitespace _________________________\n\n    def test_invalid_alias_whitespace():\n        @click.group()\n        def cli(): pass\n>       with pytest.raises(ValueError, match='empty'):\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\n/tests/test_feature_click_command_aliases.py:41: Failed\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_command_aliases.py::test_invalid_alias_whitespace\n1 failed, 11 passed in 0.37s"
+        }
+      ]
+    },
+    {
+      "task_id": "click_lifecycle_hooks",
+      "initial_kill_rate": 1.0,
+      "final_kill_rate": 1.0,
+      "total_mutants": 3,
+      "killed_mutants": 3,
+      "hardening_rounds": 0,
+      "added_killing_tests": [],
+      "mutants": [
+        {
+          "mutant_id": "M1_condition_invert",
+          "file_path": "src/click/core.py",
+          "operator": "condition_invert",
+          "description": "Invert if-condition `self.callback is not None` at line 1430",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1427,7 +1427,7 @@\n \n         rv = None\n \n-        if self.callback is not None:\n+        if not (self.callback is not None):\n             rv = ctx.invoke(self.callback, **ctx.params)\n \n         for hook in self._after_invoke_hooks:\n",
+          "log_excerpt": "\n    new_rv = hook(ctx, rv)\n             ^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nctx = <click.core.Context object at 0x79d27a7757f0>, res = None\n\n    @cmd.after_invoke\n    def hook(ctx, res):\n>       return res + 5\n               ^^^^^^^\nE       TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'\n\n/tests/test_feature_click_lifecycle_hooks.py:94: TypeError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_before_invoke_registration_and_execution\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_registration_and_execution\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_fifo_order\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_result_transformation\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_no_transformation_on_none\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_skipped_on_exception\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_decorator_syntax\n7 failed, 6 passed in 0.68s"
+        },
+        {
+          "mutant_id": "M2_relational_flip",
+          "file_path": "src/click/core.py",
+          "operator": "relational_flip",
+          "description": "Flip comparison operator IsNot -> Is at line 1436",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1433,7 +1433,7 @@\n         for hook in self._after_invoke_hooks:\n             new_rv = hook(ctx, rv)\n \n-            if new_rv is not None:\n+            if (new_rv is None):\n                 rv = new_rv\n \n         return rv\n",
+          "log_excerpt": " <click.testing.CliRunner object at 0x7a0612703500>\n\n    def test_hooks_interaction_with_standalone_mode_false(runner):\n        cmd = Command(\"test\", callback=lambda: \"final\")\n        cmd.after_invoke(lambda ctx, res: \"transformed\")\n        result = runner.invoke(cmd, standalone_mode=False)\n>       assert result.return_value == \"transformed\"\nE       AssertionError: assert 'final' == 'transformed'\nE         \nE         - transformed\nE         + final\n\n/tests/test_feature_click_lifecycle_hooks.py:102: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_registration_and_execution\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_fifo_order\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_result_transformation\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_no_transformation_on_none\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_decorator_syntax\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_hooks_interaction_with_standalone_mode_false\n6 failed, 7 passed in 0.55s"
+        },
+        {
+          "mutant_id": "M3_condition_invert",
+          "file_path": "src/click/core.py",
+          "operator": "condition_invert",
+          "description": "Invert if-condition `new_rv is not None` at line 1436",
+          "killed": true,
+          "exit_code": 1,
+          "diff_text": "--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -1433,7 +1433,7 @@\n         for hook in self._after_invoke_hooks:\n             new_rv = hook(ctx, rv)\n \n-            if new_rv is not None:\n+            if not (new_rv is not None):\n                 rv = new_rv\n \n         return rv\n",
+          "log_excerpt": " <click.testing.CliRunner object at 0x7a007a2b34d0>\n\n    def test_hooks_interaction_with_standalone_mode_false(runner):\n        cmd = Command(\"test\", callback=lambda: \"final\")\n        cmd.after_invoke(lambda ctx, res: \"transformed\")\n        result = runner.invoke(cmd, standalone_mode=False)\n>       assert result.return_value == \"transformed\"\nE       AssertionError: assert 'final' == 'transformed'\nE         \nE         - transformed\nE         + final\n\n/tests/test_feature_click_lifecycle_hooks.py:102: AssertionError\n=========================== short test summary info ============================\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_registration_and_execution\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_fifo_order\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_result_transformation\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_no_transformation_on_none\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_decorator_syntax\nFAILED ../tests/test_feature_click_lifecycle_hooks.py::test_hooks_interaction_with_standalone_mode_false\n6 failed, 7 passed in 0.37s"
+        }
+      ]
     }
   ]
 }

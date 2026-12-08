@@ -1,106 +1,169 @@
 # Slide Deck Content — Innodata AI Hackathon 2026 (Track 1 Only)
 
-> Strict Track 1 scope (`Coding Task Factory`). Maps cleanly to all 11 slides of `Innodata _ IDEA SUBMISSION.pptx`.
+> Strict Track 1 scope (`Coding Task Factory`). This script maps 1:1 to every required slide in `Innodata _ IDEA SUBMISSION.pptx`.
+> All numbers are taken from real Harbor v0.25.0 runs and Docker mutation runs recorded under `evidence/`.
 
 ---
 
-## Slide 1 — Title & Team
+## Slide 1 — Team Name & Title
 - **Event**: Innodata AI Hackathon 2026 — Track 1: Coding Task Factory
-- **Team Name**: Team Thrones (*"Fight for the Freedom and Justices in solutions"*)
+- **Team Name**: Team Thrones
+- **Team Motto**: *"Fight for the Freedom and Justices in solutions"*
 - **Team Leader**: S. Lakshmidhar Reddy (`sanelakshmidharreddy@gmail.com`)
-- **Problem Statement**: Manual coding benchmark creation is slow, prone to data leakage, and rarely verifies whether tests actually catch broken code or protect existing behavior. We built an automated, Harbor v0.25.x-compliant Coding Task Factory that turns a clean open-source repository into validated, mutation-hardened feature-development benchmarks from one command.
+- **Submission Title**: **Coding Task Factory — Automated Harbor-Certified Feature Benchmarks**
+- **One-line pitch**: One command turns a pinned open-source repository into five validated, zero-leakage, mutation-hardened coding tasks.
 
 ---
 
-## Slide 2 — Brief About the Idea
-- **What We Built**: A reusable 6-stage Coding Task Factory (`factory.py`) that ingests a clean baseline commit (`pallets/click` tag `8.5.1`, `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) and autonomously generates 5 orthogonal, Harbor-certified feature-development task packages.
-- **End-to-End Automation**:
-  1. AST codebase indexing & verified baseline `pass_to_pass` extraction (`192` regression tests).
-  2. Disjoint 5-subsystem planning + AST upstream-absence verification.
-  3. Decoupled 2-pass synthesis (`instruction.md` + `fix.patch` in an isolated git worktree; blind `pytest` suite from `instruction.md` only) + zero-leakage auditor.
-  4. Harbor v0.25.x packaging (`harbor lint`), `nop` (`0.0`) & `oracle` (`1.0`) container validation with bounded self-healing retries.
-  5. Closed-loop AST mutation testing inside Docker (`3/3` mutants killed on tested tasks).
+## Slide 2 — Problem Statement
+- **Manual benchmark creation does not scale**: Writing feature specs, reference patches, and hidden tests for real repositories is slow and expert-heavy.
+- **LLM-generated benchmarks leak the answer**: Specs often contain internal implementation details or patch hints, so the task stops measuring real coding ability.
+- **Weak tests inflate scores**: A task can report "passing" while its tests still pass on deliberately broken code.
+- **Regressions go undetected**: New feature tests frequently break existing repository behavior, corrupting the benchmark signal.
+- **No portable validation**: Tasks are rarely packaged against a real harness contract, so judges cannot reproduce the score.
+
+**Our answer**: a fully automated factory that certifies every task with Harbor `lint`, `nop = 0.0`, `oracle = 1.0`, baseline regression protection, and mutation kill proof.
 
 ---
 
-## Slide 3 — Opportunity & USP
-- **Why Existing Approaches Fall Short**: Hand-crafted tasks do not scale; single-pass LLM generators leak implementation details into prompts and produce weak tests that pass on buggy code or break existing regression tests.
-- **Our Differentiating USPs**:
-  1. **AST Disjoint Subsystem Variation + Upstream Guard**: Guarantees 5 genuinely distinct architectural features absent at `base_commit`.
-  2. **Decoupled Blind-Spec Synthesis + Canary GUID**: Test synthesis never reads `fix.patch`, enforced by an automated private-symbol leakage scanner.
-  3. **Self-Healing Harbor Validation Engine**: Automatically diagnoses Docker `nop`/`oracle` tracebacks and repairs patches/tests in bounded retries.
-  4. **Closed-Loop Mutation-Guided Test Hardening**: Injects AST mutants of newly added code inside Docker to prove feature tests fail on broken implementations.
-  5. **"Run Everywhere" Harbor Packaging**: Single `generated_tasks/dataset.toml` runnable locally, directly from GitHub (`--repo`), or on cloud sandboxes.
+## Slide 3 — Brief About the Idea
+- **What We Built**: A reusable 6-stage Coding Task Factory (`factory.py`) that ingests a clean baseline commit (`pallets/click` tag `8.5.1`, `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) and autonomously generates five orthogonal, Harbor-certified feature-development task packages.
+- **End-to-end automation**:
+  1. AST codebase indexing and verified baseline `pass_to_pass` extraction (**192** regression tests).
+  2. Disjoint five-subsystem planning plus AST upstream-absence verification.
+  3. Decoupled two-pass synthesis: `instruction.md` + `fix.patch` in an isolated git worktree; blind `pytest` suite generated from the instruction only.
+  4. Zero-leakage audit, Harbor v0.25.x packaging, `harbor lint`, `nop` and `oracle` container validation with bounded self-healing retries.
+  5. Closed-loop AST mutation testing inside Docker; **15/15 mutants killed** across all five tasks.
+- **Output**: five self-contained task folders plus `generated_tasks/dataset.toml`, raw Harbor logs, and machine-readable evidence.
 
 ---
 
-## Slide 4 — List of Features
-- **Single-Command CLI**: `python factory.py --repo https://github.com/pallets/click --ref 8.5.1 --count 5 --out ./generated_tasks`
-- **Pluggable `RepoAdapter` Interface**: Full live implementation for `pallets/click` (`pytest`) + documented scaffolds for `colinhacks/zod` (`vitest`) and `open-source-parsers/jsoncpp` (`ctest`).
-- **Automated Harbor v0.25.x Contract**: `task.toml` (`environment_mode = "shared"`), `environment/Dockerfile` (`python:3.12-slim` + `git` + `less`), inline heredoc `solution/solve.sh`, and Innodata piecewise `tests/grade.py`.
-- **Full Audit Evidence**: Machine-readable `telemetry.json`, `diversity_matrix.json`, `mutation_report.json`, and raw Harbor `nop`/`oracle` trial logs under `evidence/logs/`.
+## Slide 4 — Opportunity & Competitive Landscape
+- **Market pull**: Agentic coding evaluation is growing fast, but high-quality repository-grounded tasks remain scarce and expensive to author.
+- **Who feels the pain**: AI labs, benchmark maintainers, developer-tool companies, and enterprises evaluating coding agents on private codebases.
+- **Existing approaches and their limits**:
+  - **Hand-authored SWE benchmarks**: high quality but slow, costly, and hard to refresh.
+  - **Single-pass LLM task generators**: fast but leak implementation details and produce brittle tests.
+  - **Static test suites**: do not prove that tests actually detect broken implementations.
+  - **Harness-specific task packs**: rarely portable across local Docker, remote repositories, and cloud sandboxes.
+- **Our opportunity**: a repeatable factory that any team can point at a pinned repository and receive judge-ready, harness-validated tasks with auditable evidence.
+- **Competitive edge**: the only pipeline in this submission that combines disjoint-subsystem planning, blind-spec synthesis, baseline regression freezing, Harbor certification, and mutation kill proof in one command.
 
 ---
 
-## Slide 5 — Process Flow
+## Slide 5 — Unique Selling Proposition (USP)
+1. **AST Disjoint Subsystem Variation + Upstream Guard**: Five genuinely distinct architectural features, each verified absent at `base_commit`.
+2. **Decoupled Blind-Spec Synthesis + Canary GUID**: Test synthesis never reads `fix.patch`; an automated private-symbol leakage scanner enforces the separation, and every instruction carries a unique `harbor-canary` UUID4.
+3. **Self-Healing Harbor Validation Engine**: Automatically diagnoses Docker `nop`/`oracle` tracebacks and repairs patches or tests in bounded retries.
+4. **Closed-Loop Mutation-Guided Test Hardening**: Injects AST mutants of newly added code inside Docker and proves the feature tests fail on broken implementations (**15/15 killed**).
+5. **"Run Everywhere" Harbor Packaging**: A single `generated_tasks/dataset.toml` runnable locally, directly from GitHub (`--repo`), or on cloud sandboxes.
+6. **Auditable by Design**: Every claim traces to raw `reward.txt`, `test-stdout.txt`, lint output, telemetry, and mutation diffs under `evidence/`.
+
+---
+
+## Slide 6 — List of Features
+- **Single-command CLI**: `python factory.py --repo https://github.com/pallets/click --ref 8.5.1 --count 5 --out ./generated_tasks`
+- **Pluggable `RepoAdapter` interface**: Full live implementation for `pallets/click` (`pytest`) plus documented scaffolds for `colinhacks/zod` (`vitest`) and `open-source-parsers/jsoncpp` (`ctest`).
+- **Automated Harbor v0.25.x contract**: `task.toml` with `environment_mode = "shared"`, `environment/Dockerfile` on `python:3.12-slim` with `git`, `less`, and `pytest==8.4.1`, inline heredoc `solution/solve.sh`, and Innodata piecewise `tests/grade.py`.
+- **Five certified Click tasks**: `click_mutex_options`, `click_bytesize_type`, `click_help_sections`, `click_command_aliases`, `click_lifecycle_hooks`.
+- **Full audit evidence**: `telemetry.json`, `diversity_matrix.json`, `mutation_report.json`, `validation_report.md`, and raw Harbor `nop`/`oracle` trial logs.
+- **Factory unit tests**: `pytest tests/` passes 100%.
+
+---
+
+## Slide 7 — Process Flow
 ```text
-[Local Repo @ Pinned Commit]
-   --> (1) AST Analyzer & Baseline P2P Freeze (192 tests)
-   --> (2) Disjoint 5-Subsystem Planner + Upstream Guard (diversity_matrix.json)
-   --> (3) Pass A: Spec + Git Worktree Patch | Pass B: Blind Test Suite
-   --> (3.5) Zero-Leakage & Traceability Auditor + Canary GUID
-   --> (4) Harbor v0.25.x Packager + `harbor lint`
-   --> (5) `harbor run -a nop` (0.0) & `-a oracle` (1.0) + Bounded Repair Loop
-   --> (6) Closed-Loop Docker AST Mutation Hardening (3/3 killed)
-   --> [dataset.toml + telemetry.json + validation_report.md]
+[Pinned Repo @ cf19179e8e2fd54c601378cec9e0d21bb12b6fb1]
+   -> (1) AST Analyzer + Baseline P2P Freeze (192 tests)
+   -> (2) Disjoint 5-Subsystem Planner + Upstream Existence Guard
+   -> (3) Pass A: spec + git-worktree patch  |  Pass B: blind test suite
+   -> (3.5) Zero-Leakage Auditor + Canary GUID + Traceability Check
+   -> (4) Harbor v0.25.x Packager + harbor lint
+   -> (5) harbor run -a nop (0.0)  &  harbor run -a oracle (1.0)
+          + bounded traceback-driven self-healing retries
+   -> (6) Closed-loop Docker AST Mutation Hardening (15/15 killed)
+   -> [generated_tasks/*, dataset.toml, telemetry.json,
+       validation_report.md, mutation_report.json]
 ```
 
 ---
 
-## Slide 6 — CLI & Evidence Outputs (Mockup / Workflow)
-- **One-Command Execution**: Operators run `factory.py` from CLI with `--repo`, `--ref`, `--count`, `--tasks`, `--provider`, and `--skip-mutation`.
-- **Inspectable Output**: Produces 5 self-contained `generated_tasks/<task_id>/` Harbor packages, `generated_tasks/dataset.toml`, and `evidence/validation_report.md`.
+## Slide 8 — Architecture Diagram
+```text
+                         +-----------------------------+
+                         |      factory.py (CLI)       |
+                         +--------------+--------------+
+                                        |
+        +-------------------+-----------+-----------+-------------------+
+        |                   |                       |                   |
+  +-----v------+     +------v------+         +------v------+     +------v------+
+  | analyzer   |     |  planner    |         | synthesizer |     |  mutator    |
+  | AST index  |     | 5 disjoint  |         | 2-pass spec |     | AST mutants |
+  | + P2P freeze|    | subsystems  |         | + blind test|     | in Docker   |
+  +-----+------+     +------+------+         +------+------+     +------+------+
+        |                   |                       |                   |
+        +-------------------+-----------+-----------+-------------------+
+                                        |
+                         +--------------v--------------+
+                         | spec_auditor + packager     |
+                         | leak audit + Harbor layout  |
+                         +--------------+--------------+
+                                        |
+                         +--------------v--------------+
+                         | validator                   |
+                         | lint / nop / oracle healing |
+                         +--------------+--------------+
+                                        |
+                         +--------------v--------------+
+                         | Harbor 0.25.0 + Docker      |
+                         | python:3.12-slim sandbox    |
+                         +-----------------------------+
+
+  Adapter layer: RepoAdapter -> PythonClickAdapter (live)
+                              -> TypeScriptZodAdapter (scaffold)
+                              -> CppJsonCppAdapter (scaffold)
+```
 
 ---
 
-## Slide 7 — System Architecture
-- **Control Plane (`factory.py`)**: `config.py` (multi-provider LLM + Harbor resolver + LF file writer), `analyzer.py`, `planner.py`, `synthesizer.py`, `spec_auditor.py`, `packager.py`, `validator.py`, `mutator.py`.
-- **Language Adapter Layer (`factory/adapters/`)**: `RepoAdapter` ABC -> `PythonClickAdapter` (live), `TypeScriptZodAdapter` (scaffold), `CppJsonCppAdapter` (scaffold).
-- **Isolated Execution Sandbox**: Git worktrees for patch extraction + Docker Desktop (`python:3.12-slim`) orchestrated by Harbor `0.25.0`.
+## Slide 9 — Tech Stack
+- **Language & core tooling**: Python (`3.11+` host), `ast`, `difflib`, `pydantic`, `requests`, `python-dotenv`.
+- **Benchmark framework**: Harbor CLI `v0.25.0` (`harbor lint`, `harbor run`), Docker Engine.
+- **Target repository & runner**: `pallets/click` (`8.5.1`, `BSD-3-Clause`), `pytest==8.4.1`, `less` pager binary.
+- **Task containers**: `python:3.12-slim`, clean `git clone` + pinned checkout, `pip install --no-cache-dir -e .`.
+- **LLM backends**: Google Gemini API (`gemini-3.1-flash-lite-preview` used for the recorded build), with pluggable support for Anthropic, OpenAI, and local CLI providers.
+- **Evidence formats**: JSON telemetry, mutation diffs, raw Harbor logs, Markdown validation report.
 
 ---
 
-## Slide 8 — Tech Stack
-- **Language & Core Tooling**: Python (`3.11+` / `3.14` host, `3.12-slim` task containers), `ast`, `difflib`, `pydantic`, `requests`, `python-dotenv`.
-- **Benchmark Framework**: Harbor CLI `v0.25.0` (`harbor lint`, `harbor run`), `dirhash`, Docker Engine (`29.7.2`).
-- **Target Repository & Runner**: `pallets/click` (`8.5.1`, `BSD-3-Clause`), `pytest` (`8.4.1`), `less` pager binary.
-- **LLM Backends**: Google Gemini API (`gemini-3.6-flash`, `gemini-3.5-flash`, `gemini-3.1-flash-lite-preview`), with pluggable support for Anthropic, OpenAI, and local CLIs.
+## Slide 10 — Estimated Implementation Cost
+- **Infrastructure cost**: **$0** — runs fully locally on Docker Desktop with public `python:3.12-slim` images and open-source Harbor `0.25.0`.
+- **LLM API cost**: **low** — the recorded five-task build used 8 successful compact JSON calls in total (`evidence/telemetry.json`).
+- **Compute cost**: approximately 6 minutes of end-to-end pipeline runtime for five tasks (369.7 s recorded), plus short Docker validation runs.
+- **Scaling cost**: linear in task count; each additional task reuses the same adapter, planner, and validation harness.
+- **Operational cost**: near zero recurring cost; evidence is plain text/JSON and can be versioned in Git.
 
 ---
 
-## Slide 9 — Estimated Implementation Cost
-- **Infrastructure Cost**: \$0 — runs completely locally on Docker Desktop with open-source `python:3.12-slim` containers and Harbor `0.25.0`.
-- **LLM API Cost**: Low-cost (~4–8 compact JSON calls per task including self-healing & mutation hardening using Gemini Flash models, well within hackathon API credits).
+## Slide 11 — Hackathon Deliverables & Real 5-Task Scorecard
+- **Runnable source code**: `factory.py`, `factory/`, `tests/` (`pytest tests/` passes 100%).
+- **Five Harbor v0.25.x task packages**: `generated_tasks/*` plus `dataset.toml`.
+- **Validation and mutation evidence**: `evidence/telemetry.json`, `diversity_matrix.json`, `mutation_report.json`, `validation_report.md`, raw logs under `evidence/logs/`.
+- **Documentation**: `README.md`, `TECHNICAL_EXPLANATION.md`, `DECK_CONTENT.md`, `DEMO_SCRIPT.md`, `HACK2SKILL_SUBMISSION_BRIEF.md`.
+
+| Task ID | Subsystem | lint | nop | oracle | F2P | P2P | Retries | Mutation |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `click_mutex_options` | Parameter Constraint Engine | PASS | `0.0` | `1.0` | 12 | 192 | 3 | 3/3 (100%) |
+| `click_bytesize_type` | Custom Type Conversion System | PASS | `0.0` | `1.0` | 12 | 192 | 1 | 3/3 (100%) |
+| `click_help_sections` | Help Formatting & Presentation | PASS | `0.0` | `1.0` | 11 | 192 | 2 | 3/3 (100%) |
+| `click_command_aliases` | Command Dispatch & Shell Completion | PASS | `0.0` | `1.0` | 12 | 192 | 2 | 3/3 (100%) |
+| `click_lifecycle_hooks` | Execution Lifecycle & Observability | PASS | `0.0` | `1.0` | 13 | 192 | 1 | 3/3 (100%) |
+| **Total** | **5 orthogonal subsystems** | **5/5** | **5/5** | **5/5** | **60** | **192/task** | **9** | **15/15 (100%)** |
 
 ---
 
-## Slide 10 — Hackathon Deliverables & Live Validation Scorecard
-- **All 5 Track 1 Deliverables Included**:
-  - Runnable Source Code (`factory.py`, `factory/`, `tests/` with `7/7` passing unit tests)
-  - 5 Harbor v0.25.x Task Packages (`generated_tasks/*` + `dataset.toml`)
-  - Validation & Mutation Evidence (`evidence/telemetry.json`, `diversity_matrix.json`, `mutation_report.json`, `validation_report.md`, `logs/`)
-  - Technical Documentation (`README.md`, `TECHNICAL_EXPLANATION.md`) & Walkthrough Script (`DEMO_SCRIPT.md`)
-
-| Task ID | `harbor lint` | `nop` | `oracle` | F2P | P2P | Retries | Mutation Kill Rate |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `click_mutex_options` | PASS | `0.0` | `1.0` | 12 | 192 | 3 | 3/3 (100%) |
-| `click_bytesize_type` | PASS | `0.0` | `1.0` | 12 | 192 | 1 | 3/3 (100%) |
-| `click_help_sections` | PASS | `0.0` | `1.0` | 11 | 192 | 2 | 3/3 (100%) |
-| `click_command_aliases` | PASS | `0.0` | `1.0` | 12 | 192 | 2 | skipped |
-| `click_lifecycle_hooks` | PASS | `0.0` | `1.0` | 13 | 192 | 1 | skipped |
-
----
-
-## Slide 11 — Thank You
+## Slide 12 — Thank You
 - **Team Thrones** — *"Fight for the Freedom and Justices in solutions"*
 - **GitHub**: `https://github.com/sanelakshmidharreddy/innodata_AI`
+- **Track**: Innodata AI Hackathon 2026 — Track 1: Coding Task Factory
+- **Contact**: S. Lakshmidhar Reddy (`sanelakshmidharreddy@gmail.com`)

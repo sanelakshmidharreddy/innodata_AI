@@ -1,1 +1,4 @@
+CMD: harbor lint generated_tasks/click_mutex_options
+EXIT: 0
+--- OUTPUT ---
 

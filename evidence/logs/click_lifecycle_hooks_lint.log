@@ -1,1 +1,4 @@
+CMD: harbor lint generated_tasks/click_lifecycle_hooks
+EXIT: 0
+--- OUTPUT ---
 

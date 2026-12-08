@@ -1,1 +1,4 @@
+CMD: harbor lint generated_tasks/click_help_sections
+EXIT: 0
+--- OUTPUT ---
 

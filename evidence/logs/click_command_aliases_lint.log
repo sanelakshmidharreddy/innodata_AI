@@ -1,1 +1,4 @@
+CMD: harbor lint generated_tasks/click_command_aliases
+EXIT: 0
+--- OUTPUT ---
 

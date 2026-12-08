@@ -13,8 +13,14 @@
 | `click_mutex_options` | Parameter Constraint Engine | PASS | `0.0` | `1.0` | 12 | 192 | 3 | 3/3 (100%) |
 | `click_bytesize_type` | Custom Type Conversion System | PASS | `0.0` | `1.0` | 12 | 192 | 1 | 3/3 (100%) |
 | `click_help_sections` | Help Formatting & Presentation | PASS | `0.0` | `1.0` | 11 | 192 | 2 | 3/3 (100%) |
-| `click_command_aliases` | Command Dispatch & Shell Completion | PASS | `0.0` | `1.0` | 12 | 192 | 2 | skipped |
-| `click_lifecycle_hooks` | Execution Lifecycle & Testing Observability | PASS | `0.0` | `1.0` | 13 | 192 | 1 | skipped |
+| `click_command_aliases` | Command Dispatch & Shell Completion | PASS | `0.0` | `1.0` | 12 | 192 | 2 | 3/3 (100%) |
+| `click_lifecycle_hooks` | Execution Lifecycle & Testing Observability | PASS | `0.0` | `1.0` | 13 | 192 | 1 | 3/3 (100%) |
+
+> **Mutation finalization note (2026-12-08)**: The two tasks previously marked `skipped` were
+> completed with real Stage 6 AST mutation runs against their existing certified packages.
+> Each task produced 3 distinct mutants; all 6 were killed (exit codes 1) by the generated
+> feature tests inside Docker. Raw run transcript: `evidence/logs/mutation_finish_cli.log`.
+> The scorecard above is now 5/5 tasks with 15/15 mutants killed.
 
 ## Summary Metrics
 

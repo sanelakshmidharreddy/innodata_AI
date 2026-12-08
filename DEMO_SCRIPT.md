@@ -1,37 +1,80 @@
-# 2-Minute Live Walkthrough Demo Script (Team Thrones)
+# 3–4 Minute Live Walkthrough Script (Team Thrones)
 
-Keep your terminal font large, start screen recording, and run these **3 exact commands**:
+Target length: **3:30**. Keep the terminal font large, start screen recording, and run the commands in order.
+> If `harbor` is not on PATH, prepend it once before recording:
+> `$env:PATH = "$env:APPDATA\Python\Python314\Scripts;$env:PATH"`
 
 ---
 
-## 0:00 – 0:25 | Intro & Factory Overview
-**Narration:**
-> "Hi, I'm Lakshmidhar from Team Thrones presenting our Track 1 Coding Task Factory built on Harbor v0.25.0 for `pallets/click` tag `8.5.1` (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). From a single `factory.py` CLI command, our 6-stage pipeline analyzes Click's AST, plans 5 disjoint subsystems, synthesizes specs and patches in isolated git worktrees, generates blind tests with zero solution leakage, validates every task with Harbor `nop` and `oracle` in Docker, and verifies test strength via AST mutation testing."
+## 0:00 — 0:35 | Repo & Factory Overview
 
-**Command 1 — Run factory unit tests & show the 5 certified tasks + scorecard:**
+**Show:** Open the repository root, then `factory.py` and the `factory/` tree.
+
+**Narration:**
+> "Hi, I'm Lakshmidhar from Team Thrones. This is our Track 1 Coding Task Factory for Innodata AI Hackathon 2026. It takes a pinned open-source repository — here `pallets/click` tag `8.5.1` at commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` — and automatically produces five validated Harbor v0.25.x coding tasks. The pipeline has six stages: AST analysis and baseline test freezing, disjoint subsystem planning, two-pass synthesis with a blind test writer, a zero-leakage audit, Harbor pack-and-validate with self-healing, and closed-loop mutation hardening. Everything we show is reproducible from the repository and the evidence folder."
+
+**Command 1 — Show the factory entry point, structure, and certified tasks:**
 ```powershell
-python -m pytest tests/ -v; type evidence\validation_report.md
+Get-Content .\factory.py -TotalCount 40
+Get-ChildItem .\factory
+Get-ChildItem .\generated_tasks
 ```
 
 ---
 
-## 0:25 – 1:30 | Live Harbor v0.25.0 Lint, Baseline (`nop = 0.0`), and Oracle (`oracle = 1.0`)
-**Narration:**
-> "Let's run Harbor v0.25.0 live on our `click_bytesize_type` task: first `harbor lint`, then `harbor run -a nop` confirming unmodified Click `8.5.1` passes all 192 regression tests while failing all 12 new feature tests (`reward = 0.0`), and finally `harbor run -a oracle` applying `solution/solve.sh` and passing all 192 regression + 12 feature tests (`reward = 1.0`)."
+## 0:35 — 1:05 | Harbor Lint
 
-**Command 2 — Live Harbor `lint` + `nop` (`0.0`) + `oracle` (`1.0`) check:**
+**Show:** Run Harbor lint on one real task.
+
+**Narration:**
+> "First, Harbor lint. This checks the task package contract: the pinned base commit, the shared verifier mode, the Dockerfile, the solution script, the grading script, and the test manifests. A zero exit code means the package is structurally valid."
+
+**Command 2 — Lint a certified task and show the captured proof:**
 ```powershell
-harbor lint generated_tasks\click_bytesize_type; harbor run -p generated_tasks\click_bytesize_type -a nop -k 1 -o .\demo_nop --no-delete -y; harbor run -p generated_tasks\click_bytesize_type -a oracle -k 1 -o .\demo_oracle --no-delete -y
+harbor lint .\generated_tasks\click_bytesize_type
+type .\evidence\logs\click_bytesize_type_lint.log
 ```
-*(Note: if `harbor` is not on your PATH yet, use `C:\Users\Sanel\AppData\Roaming\Python\Python314\Scripts\harbor.exe` or prepend it to `$env:PATH` before recording.)*
 
 ---
 
-## 1:30 – 2:00 | Mutation Proof & "Run Everywhere" Dataset Manifest
-**Narration:**
-> "Finally, here is our closed-loop AST mutation report proving `3/3 (100%)` mutant kill rates inside Docker, along with our `generated_tasks/dataset.toml` manifest so judges can run the entire 5-task benchmark locally or straight from GitHub. Thank you!"
+## 1:05 — 2:30 | Live Nop (0.0) and Oracle (1.0)
 
-**Command 3 — Show mutation kill proof and Harbor dataset manifest:**
+**Show:** Run both Harbor agents on `click_bytesize_type`.
+
+**Narration:**
+> "Now the two required Harbor runs on the same task. The `nop` agent leaves the repository unmodified. It must keep all 192 baseline regression tests passing while every new feature test fails, so the reward must be exactly zero. Here we get zero point zero. Next, the `oracle` agent applies our reference patch through `solution/solve.sh`. All 192 regressions and all 12 feature tests must pass, so the reward must be exactly one. Here we get one point zero. This proves the task is neither trivially passable nor impossible."
+
+**Command 3 — Live nop and oracle (each run is about 20–30 seconds):**
 ```powershell
-type evidence\mutation_report.json; type generated_tasks\dataset.toml
+harbor run -p .\generated_tasks\click_bytesize_type -a nop -k 1 -o .\evidence\logs\demo_nop --no-delete -y
+harbor run -p .\generated_tasks\click_bytesize_type -a oracle -k 1 -o .\evidence\logs\demo_oracle --no-delete -y
+type .\evidence\logs\demo_nop\*\*\reward.txt
+type .\evidence\logs\demo_oracle\*\*\reward.txt
 ```
+
+---
+
+## 2:30 — 3:20 | Mutation Proof and 5-Task Evidence
+
+**Show:** `evidence/mutation_report.json`, then `evidence/validation_report.md`, then `generated_tasks/dataset.toml`.
+
+**Narration:**
+> "Passing tests are not enough — the tests must also catch broken code. For every task we inject three real AST mutants into the newly added implementation inside Docker. All fifteen mutants across all five tasks were killed, a one hundred percent kill rate. The mutation report contains each mutant diff and the failing pytest output. The validation report is the consolidated scorecard: five of five tasks pass lint, five of five score zero point zero on nop, five of five score one point zero on oracle, all sixty feature tests pass on the oracle, and all 192 baseline regressions are protected. Finally, the dataset manifest lets judges run the entire benchmark locally, directly from GitHub, or in a cloud sandbox. Thank you."
+
+**Command 4 — Show mutation and consolidated 5-task evidence:**
+```powershell
+python -c "import json; m=json.load(open('evidence/mutation_report.json')); print('tasks=',len(m['tasks'])); [print(t['task_id'], f\"{t['killed_mutants']}/{t['total_mutants']}\") for t in m['tasks']]"
+type .\evidence\validation_report.md
+type .\generated_tasks\dataset.toml
+```
+
+---
+
+## Recording Checklist
+- [ ] Terminal font is large and the window is clean.
+- [ ] Docker Desktop is already running before recording.
+- [ ] Harbor lint, nop, and oracle are shown live (not only read from logs).
+- [ ] `reward.txt` shows `0.0` for nop and `1.0` for oracle.
+- [ ] `mutation_report.json` shows 5 tasks with 3/3 killed each.
+- [ ] No `.env`, API keys, or terminal history with secrets are visible.
+- [ ] Upload as YouTube Unlisted or Google Drive "Anyone with the link can view".

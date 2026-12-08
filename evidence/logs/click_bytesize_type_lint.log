@@ -1,1 +1,4 @@
+CMD: harbor lint generated_tasks/click_bytesize_type
+EXIT: 0
+--- OUTPUT ---
 

@@ -1,0 +1,11 @@
+# Keep generated task artifacts byte-identical across Windows and Linux.
+*.sh text eol=lf
+*.patch text eol=lf
+Dockerfile text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.pptx binary
+*.png binary
+*.jpg binary

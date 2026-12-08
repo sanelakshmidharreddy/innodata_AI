@@ -35,7 +35,7 @@ Our Coding Task Factory ([`factory.py`](factory.py)) implements a 6-stage automa
 Per hackathon transparency rules, all external models, frameworks, and tools used in building and running the pipeline are declared below:
 
 - **LLM APIs & Models Used by Pipeline**:
-  - Google Gemini Developer API (`GEMINI_API_KEY`, read solely from environment / gitignored `.env`): primary model `gemini-3.6-flash` with automatic fallback chain (`gemini-3.5-flash`, `gemini-3-flash-preview`, `gemini-3.1-flash-lite-preview`) and bounded thinking budget (`thinkingBudget: 1024`, `responseMimeType: "application/json"`). During our final validation runs, Gemini served synthesis and self-healing repair calls using `gemini-3.6-flash` / `gemini-3.5-flash` / `gemini-3.1-flash-lite-preview` (recorded per run in `evidence/telemetry.json`).
+  - Google Gemini Developer API (`GEMINI_API_KEY`, read solely from environment / gitignored `.env`): the model recorded for the final certification build is `gemini-3.1-flash-lite-preview` (see `evidence/telemetry.json`), with a configured fallback chain (`gemini-3.6-flash`, `gemini-3.5-flash`, `gemini-3-flash-preview`) and bounded thinking budget (`thinkingBudget: 1024`, `responseMimeType: "application/json"`).
   - `LLMClient` ([`factory/config.py`](factory/config.py)) also supports `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, and local CLI backends (`claude`, `gemini`, `codex`) via `--provider`.
 - **Reused Open-Source Components & Tools**:
   - **Harbor CLI `0.25.0`** (`harbor==0.25.0`, `dirhash`, `scantree`) for task linting, container orchestration, `nop`/`oracle` trials, and dataset hashing.
@@ -69,9 +69,11 @@ During development and automated factory runs, the pipeline encountered and reso
 4. **Traceback Tail Ordering Fix in `validator.py`**: Early runs appended `trial.log` after `test-stdout.txt`, truncating pytest `FAILURES` in the repair prompt. Updating `_parse_harbor_reward` to place `test-stdout.txt`'s `[grade.py] f2p` tail at the end resolved `click_command_aliases` (2 retries) and `click_lifecycle_hooks` (1 retry) to `oracle=1.0`.
 
 ### Closed-Loop Mutation Testing Proof
-- Executed real AST mutant injection inside Docker containers built from each task's `environment/Dockerfile` across 3 tasks (`click_mutex_options`, `click_bytesize_type`, `click_help_sections`):
+- Executed real AST mutant injection inside Docker containers built from each task's `environment/Dockerfile` across all 5 tasks (**15/15 mutants killed, 100%**):
   - `click_mutex_options`: **3/3 (100%) killed** (`condition_invert`, `boolop_flip`, `relational_flip`)
   - `click_bytesize_type`: **3/3 (100%) killed** (`condition_invert`, `boolop_flip`, `relational_flip`)
   - `click_help_sections`: **3/3 (100%) killed** (`condition_invert`, `relational_flip`, `condition_invert`)
+  - `click_command_aliases`: **3/3 (100%) killed** (`condition_invert`, `relational_flip`, `boolop_flip`)
+  - `click_lifecycle_hooks`: **3/3 (100%) killed** (`condition_invert`, `relational_flip`, `condition_invert`)
 - Earlier pilot runs of `click_mutex_options` also demonstrated closed-loop test synthesis (`67% -> 100%` in 1 hardening round).
-- `click_command_aliases` and `click_lifecycle_hooks` were finalized with `--skip-mutation` due to hackathon submission cutoff.
+- **Transparent finalization note**: the last two tasks were initially finalized with `--skip-mutation` under the first submission cutoff. On 2026-12-08, Stage 6 was re-run against their already-certified packages (no resynthesis, no artifact changes) using `factory.mutator.run_closed_loop_mutation_hardening`; all 6 mutants were killed. The merged report is in `evidence/mutation_report.json` and the raw transcript is `evidence/logs/mutation_finish_cli.log`.

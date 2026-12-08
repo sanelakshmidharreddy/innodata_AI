@@ -19,7 +19,8 @@
     "first_pass_yield": "0/5 (0.0%)",
     "final_pass_rate": "5/5 (100.0%)",
     "total_repair_retries": 9,
-    "total_duration_sec": 369.7
+    "total_duration_sec": 369.7,
+    "mutation_kill_rate": "15/15 (100.0%)"
   },
   "tasks": [
     {
@@ -85,6 +86,14 @@
           "failure_excerpt": "",
           "repair_summary": ""
         }
+      ],
+      "mutation_total_mutants": 3,
+      "mutation_killed_mutants": 3,
+      "mutation_kill_rate": 1.0,
+      "mutation_operators": [
+        "condition_invert",
+        "boolop_flip",
+        "relational_flip"
       ]
     },
     {
@@ -130,6 +139,14 @@
           "failure_excerpt": "",
           "repair_summary": ""
         }
+      ],
+      "mutation_total_mutants": 3,
+      "mutation_killed_mutants": 3,
+      "mutation_kill_rate": 1.0,
+      "mutation_operators": [
+        "condition_invert",
+        "boolop_flip",
+        "relational_flip"
       ]
     },
     {
@@ -185,6 +202,14 @@
           "failure_excerpt": "",
           "repair_summary": ""
         }
+      ],
+      "mutation_total_mutants": 3,
+      "mutation_killed_mutants": 3,
+      "mutation_kill_rate": 1.0,
+      "mutation_operators": [
+        "condition_invert",
+        "relational_flip",
+        "condition_invert"
       ]
     },
     {
@@ -240,6 +265,14 @@
           "failure_excerpt": "",
           "repair_summary": ""
         }
+      ],
+      "mutation_total_mutants": 3,
+      "mutation_killed_mutants": 3,
+      "mutation_kill_rate": 1.0,
+      "mutation_operators": [
+        "condition_invert",
+        "relational_flip",
+        "boolop_flip"
       ]
     },
     {
@@ -285,7 +318,22 @@
           "failure_excerpt": "",
           "repair_summary": ""
         }
+      ],
+      "mutation_total_mutants": 3,
+      "mutation_killed_mutants": 3,
+      "mutation_kill_rate": 1.0,
+      "mutation_operators": [
+        "condition_invert",
+        "relational_flip",
+        "condition_invert"
       ]
     }
-  ]
+  ],
+  "mutation_evidence": {
+    "report": "evidence/mutation_report.json",
+    "total_mutants": 15,
+    "killed_mutants": 15,
+    "finalized_utc": "2026-12-08T13:57:55Z",
+    "note": "Tasks 1-3 were mutated during the original pipeline run; tasks 4-5 were completed on 2026-12-08 against their existing certified packages (no resynthesis). Raw transcript: evidence/logs/mutation_finish_cli.log"
+  }
 }
