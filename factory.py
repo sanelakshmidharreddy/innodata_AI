@@ -94,6 +94,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("--model", default=None, help="Optional model name override.")
     parser.add_argument(
+        "--max-retries",
+        type=int,
+        default=3,
+        choices=[1, 2, 3, 4, 5],
+        help="Bounded self-healing repair retries per task (default: 3).",
+    )
+    parser.add_argument(
         "--skip-mutation",
         action="store_true",
         help="Skip closed-loop mutation-guided test hardening (default: OFF).",
@@ -118,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
         model=args.model,
         tasks_filter=tasks_filter,
         skip_mutation=args.skip_mutation,
+        max_repair_retries=args.max_retries,
     )
     cfg.out_dir.mkdir(parents=True, exist_ok=True)
     cfg.evidence_dir.mkdir(parents=True, exist_ok=True)

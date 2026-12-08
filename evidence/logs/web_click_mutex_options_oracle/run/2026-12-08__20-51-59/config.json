@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-08__20-51-59",
+    "jobs_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\web\\runtime\\harbor\\job_aec03ffb6001",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_mutex_options"
+        }
+    ]
+}

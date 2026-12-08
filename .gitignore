@@ -14,3 +14,7 @@ build/
 venv/
 tmp/
 *.tmp
+web/frontend/node_modules/
+web/frontend/dist/
+web/runtime/
+web/frontend/*.tsbuildinfo

@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #090c10;
+  --card: #0f141c;
+  --elevated: #151c27;
+  --line: #1f2937;
+  --ink: #e6edf7;
+  --muted: #93a3b8;
+  --faint: #64748b;
+  --code: #06080b;
+  color-scheme: dark;
+}
+
+html.light {
+  --canvas: #f8fafc;
+  --card: #ffffff;
+  --elevated: #f1f5f9;
+  --line: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #52627a;
+  --faint: #7b8aa0;
+  --code: #0f172a;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.45) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-card;
+  }
+  .card-hover {
+    @apply transition-colors duration-150 hover:bg-elevated;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11px] font-medium leading-5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-line bg-elevated px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-brand/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-branddeep disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-elevated hover:text-ink;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-md border border-line bg-code px-1.5 py-0.5 font-mono text-[10.5px] text-muted;
+  }
+  .section-title {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-faint;
+  }
+  .table-head {
+    @apply text-left text-[10px] font-semibold uppercase tracking-[0.12em] text-faint;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-code px-2.5 py-1.5 text-xs text-ink outline-none transition-colors focus:border-brand/70;
+  }
+  .tab {
+    @apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[11.5px] font-medium text-muted transition-colors hover:text-ink;
+  }
+  .tab-active {
+    @apply bg-elevated text-ink shadow-sm;
+  }
+}
+
+.prose-invert-custom {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.prose-invert-custom h1,
+.prose-invert-custom h2,
+.prose-invert-custom h3 {
+  color: var(--ink);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 1.1em 0 0.5em;
+}
+.prose-invert-custom h1 {
+  font-size: 1.25rem;
+}
+.prose-invert-custom h2 {
+  font-size: 1.05rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.35em;
+}
+.prose-invert-custom h3 {
+  font-size: 0.95rem;
+}
+.prose-invert-custom p,
+.prose-invert-custom ul,
+.prose-invert-custom ol {
+  margin: 0.55em 0;
+}
+.prose-invert-custom ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.prose-invert-custom ol {
+  list-style: decimal;
+  padding-left: 1.35em;
+}
+.prose-invert-custom code {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.86em;
+  background: var(--code);
+  border: 1px solid var(--line);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.prose-invert-custom pre {
+  background: var(--code);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+  overflow-x: auto;
+}
+.prose-invert-custom pre code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #cbd5e1;
+}
+.prose-invert-custom table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+.prose-invert-custom th,
+.prose-invert-custom td {
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.5rem;
+}
+.prose-invert-custom a {
+  color: #3b82f6;
+}
+.prose-invert-custom strong {
+  color: var(--ink);
+}

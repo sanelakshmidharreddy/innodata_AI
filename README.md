@@ -53,12 +53,34 @@ python factory.py --repo https://github.com/pallets/click --ref 8.5.1 --count 5 
 Useful flags:
 - `--tasks click_bytesize_type`: Run a single task or comma-separated subset.
 - `--provider auto|gemini|anthropic|openai|claude-cli|gemini-cli|codex-cli`: Override LLM backend.
+- `--max-retries 1..5`: Bound the self-healing validator retries (default `3`).
 - `--skip-mutation`: Skip Stage 6 AST mutation testing.
 
 Run the factory pipeline's own unit tests:
 ```bash
 pytest tests/
 ```
+
+---
+
+## Web Dashboard (Localhost Prototype)
+
+A full-stack **Web Command Center** lives in [`web/`](web) and serves a React UI plus a FastAPI control plane on one port. It reads the real `generated_tasks/` packages and `evidence/` artifacts — nothing is hardcoded — and streams live `factory.py`, `harbor lint`, `harbor run -a nop|oracle`, mutation, and spec-audit subprocess output to the browser over WebSocket (SSE fallback).
+
+```bash
+# One command: builds web/frontend/dist if missing, then serves API + UI
+python run_web.py
+
+# Force a fresh Vite production build first
+python run_web.py --build
+
+# Optional React dev server with API/WS proxy (run the launcher in another terminal)
+cd web/frontend && npm install && npm run dev   # http://localhost:5173
+```
+
+Open **http://localhost:8000** (API docs at **http://localhost:8000/docs**). The six views are Mission Control, Pipeline Studio, Task Inspector, Harbor Verifier, Quality & Mutation Lab, and Diversity & Portability. System health pills report Docker, Harbor CLI v0.25.x, and the configured LLM provider **by name only** — API key values are never exposed. Live runs write scratch output to `web/runtime/` and never overwrite certified packages in `generated_tasks/`.
+
+Backend: `web/backend/` (FastAPI + Uvicorn). Frontend: `web/frontend/` (React 18 + TypeScript + Vite + Tailwind). Backend contract tests: `tests/test_web_api.py`.
 
 ---
 
