@@ -21,12 +21,33 @@ from .routers import actions, adapters, evidence, jobs, system, tasks
 from .services import system_health
 from .services.job_manager import manager
 
-ALLOWED_ORIGINS = [
+_DEFAULT_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]
+
+
+def _allowed_origins() -> list[str]:
+    """Local defaults plus deployment origins from the environment.
+
+    ``WEB_ALLOWED_ORIGINS`` is a comma-separated list (for a Vercel frontend or
+    a custom domain). ``RENDER_EXTERNAL_URL`` is injected automatically by
+    Render. API key values are never involved here.
+    """
+    origins = list(_DEFAULT_ORIGINS)
+    for raw in os.getenv("WEB_ALLOWED_ORIGINS", "").split(","):
+        candidate = raw.strip().rstrip("/")
+        if candidate.startswith(("http://", "https://")):
+            origins.append(candidate)
+    render_url = os.getenv("RENDER_EXTERNAL_URL", "").strip().rstrip("/")
+    if render_url:
+        origins.append(render_url)
+    return sorted(set(origins))
+
+
+ALLOWED_ORIGINS = _allowed_origins()
 
 
 @asynccontextmanager

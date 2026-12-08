@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { post } from "./api";
+import { API_BASE, post } from "./api";
 import type { Job, JobLine, JobStatus } from "../types";
 
 interface LaunchResponse {
@@ -33,8 +33,17 @@ interface JobsContextValue {
 const JobsContext = createContext<JobsContextValue | null>(null);
 
 function streamUrl(jobId: string): string {
+  if (API_BASE) {
+    const origin = new URL(API_BASE, window.location.origin);
+    const protocol = origin.protocol === "https:" ? "wss:" : "ws:";
+    return `${protocol}//${origin.host}/ws/jobs/${jobId}`;
+  }
   const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
   return `${protocol}//${window.location.host}/ws/jobs/${jobId}`;
+}
+
+function sseUrl(jobId: string): string {
+  return `${API_BASE}/api/jobs/${jobId}/stream`;
 }
 
 export function JobsProvider({ children }: { children: ReactNode }) {
@@ -118,7 +127,7 @@ export function JobsProvider({ children }: { children: ReactNode }) {
         socket.onmessage = (event) => handle(String(event.data));
         socket.onerror = () => {
           socket.close();
-          const source = new EventSource(`/api/jobs/${jobId}/stream`);
+          const source = new EventSource(sseUrl(jobId));
           sourceRef.current = source;
           source.onmessage = (event) => handle(String(event.data));
           source.onerror = () => source.close();
@@ -129,7 +138,7 @@ export function JobsProvider({ children }: { children: ReactNode }) {
           }
         };
       } catch {
-        const source = new EventSource(`/api/jobs/${jobId}/stream`);
+        const source = new EventSource(sseUrl(jobId));
         sourceRef.current = source;
         source.onmessage = (event) => handle(String(event.data));
       }
@@ -215,11 +224,11 @@ export function useJobStream(jobId: string | null, onMessage: (message: Record<s
       socket.onmessage = (event) => handle(String(event.data));
       socket.onerror = () => {
         socket?.close();
-        source = new EventSource(`/api/jobs/${jobId}/stream`);
+        source = new EventSource(sseUrl(jobId));
         source.onmessage = (event) => handle(String(event.data));
       };
     } catch {
-      source = new EventSource(`/api/jobs/${jobId}/stream`);
+      source = new EventSource(sseUrl(jobId));
       source.onmessage = (event) => handle(String(event.data));
     }
     return () => {

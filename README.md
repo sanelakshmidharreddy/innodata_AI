@@ -82,6 +82,32 @@ Open **http://localhost:8000** (API docs at **http://localhost:8000/docs**). The
 
 Backend: `web/backend/` (FastAPI + Uvicorn). Frontend: `web/frontend/` (React 18 + TypeScript + Vite + Tailwind). Backend contract tests: `tests/test_web_api.py`.
 
+### Deploying
+
+The app is a **single full-stack service**, so the simplest deployment is one Docker web service (Render/Railway/Fly.io). A root [`Dockerfile`](Dockerfile) builds the React bundle and serves it with FastAPI on `$PORT`; a ready-to-use [`render.yaml`](render.yaml) blueprint is included.
+
+| Target | What works | Verdict |
+| --- | --- | --- |
+| **Render (Docker web service)** | Full UI, all read-only APIs, SSE/WebSocket plumbing, evidence/task browsing | ✅ Recommended |
+| **Vercel** | Static React UI only — no FastAPI, WebSockets, subprocesses, or Docker | ❌ Not enough on its own |
+| **Vercel + Render split** | Vercel UI calling the Render API (`VITE_API_BASE` + `WEB_ALLOWED_ORIGINS`) | ✅ Works |
+| **Docker-enabled VM / localhost** | Everything, including live `harbor lint/run`, mutation, and factory jobs | ✅ Full experience |
+
+**Render (one-click blueprint).** Create a new Blueprint from this repository; Render reads `render.yaml`, builds the Dockerfile, and health-checks `/api/health`. Or create a Web Service manually with runtime **Docker**, Dockerfile `./Dockerfile`, health check `/api/health`. Render sets `$PORT` automatically.
+
+**Vercel + Render split.** Deploy the backend to Render first, then import `web/frontend` as a Vercel project (root directory `web/frontend`, framework Vite). Set `VITE_API_BASE=https://<your-service>.onrender.com` in Vercel, and `WEB_ALLOWED_ORIGINS=https://<your-app>.vercel.app` on Render. The UI derives the WebSocket URL from `VITE_API_BASE`; same-origin deployments leave it empty.
+
+> **Hosted-mode limitation.** Render/Vercel do not provide a Docker daemon. In a hosted deployment the dashboard, task inspector, evidence, mutation report, and adapters are fully functional, but live actions that shell out to `harbor`/Docker (`harbor run`, mutation execution, factory synthesis) will report a command failure instead of building images. For the complete live demo, run `python run_web.py` on a machine (or VM) with Docker and the Harbor CLI installed. Health pills show Docker/Harbor as offline when they are unavailable, so the degradation is explicit.
+
+Environment variables (never commit secrets):
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `PORT` | Render | Bind port supplied by the platform |
+| `WEB_ALLOWED_ORIGINS` | Render | Comma-separated extra CORS origins (Vercel/custom domain) |
+| `VITE_API_BASE` | Vercel build | Absolute backend origin for split deployments |
+| `GEMINI_API_KEY` / `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | local `.env` or Render env | LLM providers; values are never returned by the API |
+
 ---
 
 ## Official Harbor v0.25.x Validation & "Run Everywhere" Commands

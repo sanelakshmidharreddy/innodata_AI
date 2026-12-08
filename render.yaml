@@ -1,0 +1,15 @@
+# Render Blueprint — single Docker web service (FastAPI + compiled React UI).
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: thrones-task-factory
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Optional: add a Vercel/custom frontend origin, comma-separated.
+      # Same-origin deployments do not need this.
+      - key: WEB_ALLOWED_ORIGINS
+        sync: false

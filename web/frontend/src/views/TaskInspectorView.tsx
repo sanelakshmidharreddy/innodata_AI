@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { useApi, copyText, fmt } from "../lib/api";
+import { API_BASE, useApi, copyText } from "../lib/api";
 import { useJobs } from "../lib/jobs";
 import type { TaskDetail, TaskSummary } from "../types";
 import CodeBlock from "../components/CodeBlock";
@@ -198,7 +198,7 @@ export default function TaskInspectorView({
                   >
                     Run oracle
                   </button>
-                  <a className="btn" href={`/api/tasks/${data.task_id}/download`} download>
+                  <a className="btn" href={`${API_BASE}/api/tasks/${data.task_id}/download`} download>
                     <Download size={12} /> Zip
                   </a>
                 </div>

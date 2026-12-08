@@ -10,6 +10,7 @@ Serves the compiled React UI and JSON/WebSocket API together on port 8000.
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import socket
 import subprocess
@@ -77,8 +78,17 @@ def port_free(host: str, port: int) -> bool:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Launch the Track 1 Web Command Center")
     parser.add_argument("--build", action="store_true", help="Force a fresh frontend production build")
-    parser.add_argument("--port", type=int, default=8000, help="Port to bind (default: 8000)")
-    parser.add_argument("--host", default="127.0.0.1", help="Bind host (default: 127.0.0.1)")
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=int(os.getenv("PORT", "8000")),
+        help="Port to bind (default: $PORT or 8000)",
+    )
+    parser.add_argument(
+        "--host",
+        default=os.getenv("WEB_HOST", "127.0.0.1"),
+        help="Bind host (default: $WEB_HOST or 127.0.0.1)",
+    )
     args = parser.parse_args(argv)
 
     if args.build or not (DIST / "index.html").is_file():
