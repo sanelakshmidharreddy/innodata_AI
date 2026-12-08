@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_mutex_options"
+    },
+    "trial_name": "click_mutex_options__LbPy3Ps",
+    "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\web\\runtime\\harbor\\job_915b14120dda\\2026-12-08__21-06-24",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5d4bf25d-1565-4f00-9535-ef04d15a4450"
+}

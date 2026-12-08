@@ -1,8 +1,8 @@
 {
-    "id": "c72efd1c-9175-467b-beb3-071f4404a32f",
+    "id": "c9ef95bd-1e11-457d-8a9a-4f9535eeeeff",
     "task_name": "thrones/click_mutex_options",
-    "trial_name": "click_mutex_options__bBVavHg",
-    "trial_uri": "file:///C:/Users/Sanel/Downloads/INDODATA_AI/web/runtime/harbor/job_aec03ffb6001/2026-12-08__20-51-59/click_mutex_options__bBVavHg",
+    "trial_name": "click_mutex_options__LbPy3Ps",
+    "trial_uri": "file:///C:/Users/Sanel/Downloads/INDODATA_AI/web/runtime/harbor/job_915b14120dda/2026-12-08__21-06-24/click_mutex_options__LbPy3Ps",
     "task_id": {
         "path": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\generated_tasks\\click_mutex_options"
     },
@@ -19,8 +19,8 @@
             "download_dir": null,
             "source": null
         },
-        "trial_name": "click_mutex_options__bBVavHg",
-        "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\web\\runtime\\harbor\\job_aec03ffb6001\\2026-12-08__20-51-59",
+        "trial_name": "click_mutex_options__LbPy3Ps",
+        "trials_dir": "C:\\Users\\Sanel\\Downloads\\INDODATA_AI\\web\\runtime\\harbor\\job_915b14120dda\\2026-12-08__21-06-24",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,
@@ -74,7 +74,7 @@
         "artifacts": [],
         "extra_instruction_paths": [],
         "extra_instructions": [],
-        "job_id": "c1642aba-2d2d-41f3-a71d-df911189721e",
+        "job_id": "5d4bf25d-1565-4f00-9535-ef04d15a4450",
         "source_trial": null
     },
     "agent_info": {
@@ -98,23 +98,23 @@
     },
     "verifier_environment_mode": "shared",
     "exception_info": null,
-    "started_at": "2026-12-08T15:22:00.949602Z",
-    "finished_at": "2026-12-08T15:22:36.868506Z",
+    "started_at": "2026-12-08T15:36:25.718778Z",
+    "finished_at": "2026-12-08T15:36:55.200164Z",
     "environment_setup": {
-        "started_at": "2026-12-08T15:22:01.221217Z",
-        "finished_at": "2026-12-08T15:22:15.141446Z"
+        "started_at": "2026-12-08T15:36:25.890838Z",
+        "finished_at": "2026-12-08T15:36:36.694253Z"
     },
     "agent_setup": {
-        "started_at": "2026-12-08T15:22:15.141628Z",
-        "finished_at": "2026-12-08T15:22:15.141868Z"
+        "started_at": "2026-12-08T15:36:36.694318Z",
+        "finished_at": "2026-12-08T15:36:36.694407Z"
     },
     "agent_execution": {
-        "started_at": "2026-12-08T15:22:15.142853Z",
-        "finished_at": "2026-12-08T15:22:19.635298Z"
+        "started_at": "2026-12-08T15:36:36.694525Z",
+        "finished_at": "2026-12-08T15:36:40.423371Z"
     },
     "verifier": {
-        "started_at": "2026-12-08T15:22:23.418381Z",
-        "finished_at": "2026-12-08T15:22:32.170125Z"
+        "started_at": "2026-12-08T15:36:44.099643Z",
+        "finished_at": "2026-12-08T15:36:51.019651Z"
     },
     "step_results": null
 }
