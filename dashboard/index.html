@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Team Thrones · Track 1 Coding Task Factory · Evidence Dashboard</title>
+<style>
+:root{--navy:#0b1f3a;--navy2:#132f55;--teal:#0fa3a3;--gold:#f2b134;--bg:#f5f7fa;--card:#fff;
+--ink:#0b1f3a;--muted:#5b6b82;--line:#e2e8f0;--ok:#0f9d70;--bad:#d64545;--code:#081426;--codefg:#9fe8e2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:#0b6fb8;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.hero{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#0a3d55);color:#fff;padding:34px 0 26px;border-bottom:5px solid var(--teal)}
+.eyebrow{color:var(--teal);font-weight:700;letter-spacing:.14em;font-size:11.5px;text-transform:uppercase}
+h1{margin:6px 0 4px;font-size:34px;letter-spacing:-.4px}
+.hero p{margin:2px 0;color:#cfdbea;max-width:820px}
+.hero .meta{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 11px;font-size:12px;color:#e7eef8}
+.chip b{color:var(--gold)}
+.mono{font-family:Consolas,"Cascadia Mono",monospace}
+nav.tabs{position:sticky;top:0;z-index:20;background:rgba(245,247,250,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{padding:12px 14px;font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent}
+nav.tabs a:hover{color:var(--navy);text-decoration:none;border-bottom-color:var(--gold)}
+section{padding:30px 0 6px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--teal);margin:0 0 14px}
+h3{font-size:20px;margin:26px 0 10px}
+h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:18px 0 7px}
+.hint{font-weight:400;text-transform:none;letter-spacing:0;color:#8a98ab;font-size:11.5px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:14px 15px}
+.kpi .n{font-size:25px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 2px rgba(11,31,58,.05)}
+.table-wrap{overflow-x:auto;border-radius:10px}
+table.data{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+table.data th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:11px;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+table.data td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.data tbody tr:nth-child(even){background:#fafcff}
+table.data tbody tr:hover{background:#eef6f9}
+table.compact th,table.compact td{padding:7px 9px;font-size:12.5px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill.ok{background:#e2f7ef;color:var(--ok);border:1px solid #b9ebd8}
+.pill.bad{background:#fdeaea;color:var(--bad);border:1px solid #f5c9c9}
+details.task{padding:0;overflow:hidden}
+details.task>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px;background:linear-gradient(90deg,#fff,#f6fafc)}
+details.task>summary::-webkit-details-marker{display:none}
+details.task[open]>summary{border-bottom:1px solid var(--line)}
+.task-title{display:flex;flex-direction:column;gap:2px}
+.task-title .accent{color:var(--navy);font-weight:800;font-size:15.5px}
+.task-title .sub{color:var(--muted);font-size:12.5px}
+.task-body{padding:4px 18px 16px}
+.task-desc{margin:10px 0 4px;color:#33445c}
+.minigrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.minigrid>div{background:#f7fafc;border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.minigrid .k{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.minigrid .v{font-size:15px;font-weight:700}
+.canary{font-size:11.5px;color:var(--muted);margin:4px 0 0}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+pre{background:var(--code);color:var(--codefg);padding:12px 14px;border-radius:9px;overflow:auto;font:12.3px/1.5 Consolas,"Cascadia Mono",monospace;margin:0;border-left:3px solid var(--teal)}
+pre.json{color:#cfe9f7;max-height:250px}
+details.logbox{margin:8px 0}
+details.logbox summary{cursor:pointer;background:#eef4fb;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:12.3px Consolas,monospace;color:var(--navy)}
+details.logbox[open] summary{border-radius:8px 8px 0 0}
+details.logbox pre{border-radius:0 0 8px 8px;max-height:280px}
+.links{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 2px;font-size:13px;font-weight:600}
+blockquote{margin:14px 0;padding:12px 16px;background:#fff8e8;border-left:4px solid var(--gold);border-radius:8px;color:#5b4a1f}
+.report{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 20px 18px}
+.report table.data{margin:10px 0}
+.report code{background:#eef3f9;padding:1px 5px;border-radius:4px;font:12.5px Consolas,monospace}
+.cmd{margin:10px 0}
+.cmd-head{display:flex;justify-content:space-between;align-items:center;background:#eef4fb;border:1px solid var(--line);border-bottom:0;border-radius:9px 9px 0 0;padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--navy)}
+.cmd pre{border-radius:0 0 9px 9px;border-left:3px solid var(--gold)}
+button.copy{border:1px solid #c8d6e5;background:#fff;color:var(--navy);border-radius:6px;padding:3px 10px;font-size:11.5px;font-weight:700;cursor:pointer}
+button.copy:hover{background:var(--navy);color:#fff}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note h4{margin-top:0}
+footer{margin-top:36px;background:var(--navy);color:#c7d6e8;padding:22px 0;font-size:12.5px}
+footer a{color:var(--gold)}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr)}.minigrid{grid-template-columns:repeat(3,1fr)}.twocol,.note{grid-template-columns:1fr}}
+@media (max-width:620px){.minigrid{grid-template-columns:repeat(2,1fr)}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Innodata AI Hackathon 2026 · Track 1: Coding Task Factory</div>
+    <h1>Team Thrones — Evidence Dashboard</h1>
+    <p>Read-only viewer over the real Harbor v0.25.0 and Docker artifacts in <span class="mono">evidence/</span>. Nothing on this page is typed by hand: every number is parsed from the recorded logs.</p>
+    <div class="meta">
+      <span class="chip">repo <b class="mono">pallets/click</b></span>
+      <span class="chip">tag <b class="mono">8.5.1</b></span>
+      <span class="chip">base_commit <b class="mono">cf19179e…fb1</b></span>
+      <span class="chip">harbor <b class="mono">v0.25.0</b></span>
+      <span class="chip">model <b class="mono">gemini-3.1-flash-lite-preview</b></span>
+      <span class="chip">generated <b class="mono">2026-12-06 17:35:32 UTC</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs"><div class="wrap">
+  <a href="#overview">Overview</a>
+  <a href="#scorecard">Judge scorecard</a>
+  <a href="#tasks">Per-task proof</a>
+  <a href="#mutation">Mutation</a>
+  <a href="#diversity">Diversity</a>
+  <a href="#report">Validation report</a>
+  <a href="#evidence">Evidence index</a>
+  <a href="#reproduce">Reproduce</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="overview">
+  <h2>Certification status</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="n">5/5</div><div class="l">Tasks certified</div><div class="s">5 orthogonal Click subsystems</div></div><div class="kpi"><div class="n">5/5</div><div class="l">harbor lint</div><div class="s">exit code 0 on every package</div></div><div class="kpi"><div class="n">5/5</div><div class="l">nop reward</div><div class="s">exactly 0.0, baseline P2P still green</div></div><div class="kpi"><div class="n">5/5</div><div class="l">oracle reward</div><div class="s">exactly 1.0 on the reference patch</div></div><div class="kpi"><div class="n">60</div><div class="l">Feature tests</div><div class="s">fail-to-pass tests passing under oracle</div></div><div class="kpi"><div class="n">192/task</div><div class="l">Baseline regressions</div><div class="s">pass-to-pass protected in every run</div></div><div class="kpi"><div class="n">15/15</div><div class="l">Mutation kill rate</div><div class="s">real AST mutants killed in Docker</div></div><div class="kpi"><div class="n">0 leaks</div><div class="l">Leakage audit</div><div class="s">5/5 canary GUIDs present</div></div>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <div>
+      <h4>What this prototype is</h4>
+      <p style="margin:0">A single-command Python factory (<span class="mono">python factory.py …</span>) that turns a pinned repository into Harbor task packages, plus five certified task packages in <span class="mono">generated_tasks/</span>. It is a CLI pipeline, not a hosted web app — this dashboard is the browser-viewable evidence layer.</p>
+    </div>
+    <div>
+      <h4>What is proven here</h4>
+      <p style="margin:0">Every task passes <span class="mono">harbor lint</span>, scores exactly <b>0.0</b> with the nop agent, exactly <b>1.0</b> with the oracle agent, keeps all <b>192</b> baseline regressions green in both runs, and kills <b>15/15</b> real AST mutants inside Docker.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard">
+  <h2>Judge scorecard · 5 tasks</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr>
+        <th>Task ID</th><th>Subsystem</th><th>harbor lint</th><th>nop</th><th>oracle</th>
+        <th>F2P</th><th>P2P</th><th>Retries</th><th>Mutation</th><th>Status</th>
+      </tr></thead>
+      <tbody><tr><td class="mono">click_mutex_options</td><td>Parameter Constraint Engine</td><td><span class="pill ok">PASS (0)</span></td><td class="mono">0.0</td><td class="mono">1.0</td><td class="mono">12/12</td><td class="mono">192/192</td><td class="mono">3</td><td><span class="pill ok">3/3</span></td><td><span class="pill ok">READY</span></td></tr><tr><td class="mono">click_bytesize_type</td><td>Custom Type Conversion System</td><td><span class="pill ok">PASS (0)</span></td><td class="mono">0.0</td><td class="mono">1.0</td><td class="mono">12/12</td><td class="mono">192/192</td><td class="mono">1</td><td><span class="pill ok">3/3</span></td><td><span class="pill ok">READY</span></td></tr><tr><td class="mono">click_help_sections</td><td>Help Formatting &amp; Presentation</td><td><span class="pill ok">PASS (0)</span></td><td class="mono">0.0</td><td class="mono">1.0</td><td class="mono">11/11</td><td class="mono">192/192</td><td class="mono">2</td><td><span class="pill ok">3/3</span></td><td><span class="pill ok">READY</span></td></tr><tr><td class="mono">click_command_aliases</td><td>Command Dispatch &amp; Shell Completion</td><td><span class="pill ok">PASS (0)</span></td><td class="mono">0.0</td><td class="mono">1.0</td><td class="mono">12/12</td><td class="mono">192/192</td><td class="mono">2</td><td><span class="pill ok">3/3</span></td><td><span class="pill ok">READY</span></td></tr><tr><td class="mono">click_lifecycle_hooks</td><td>Execution Lifecycle &amp; Testing Observability</td><td><span class="pill ok">PASS (0)</span></td><td class="mono">0.0</td><td class="mono">1.0</td><td class="mono">13/13</td><td class="mono">192/192</td><td class="mono">1</td><td><span class="pill ok">3/3</span></td><td><span class="pill ok">READY</span></td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="tasks">
+  <h2>Per-task proof (raw grade + lint + mutants)</h2>
+  
+    <details class="card task" id="task-click_mutex_options" open>
+      <summary class="task-head">
+        <span class="task-title"><span class="mono accent">click_mutex_options</span><span class="sub">Parameter Constraint Engine</span></span>
+        <span class="pill ok">CERTIFIED</span>
+      </summary>
+      <div class="task-body">
+        <p class="task-desc">Mutually Exclusive Option Groups &amp; Conditional Option Requirements</p>
+        <div class="minigrid">
+          <div><span class="k">nop reward</span><span class="v mono">0.0</span></div>
+          <div><span class="k">oracle reward</span><span class="v mono">1.0</span></div>
+          <div><span class="k">F2P tests</span><span class="v mono">12</span></div>
+          <div><span class="k">P2P tests</span><span class="v mono">192</span></div>
+          <div><span class="k">repair retries</span><span class="v mono">3</span></div>
+          <div><span class="k">upstream absent</span><span class="v"><span class="pill ok">verified</span></span></div>
+        </div>
+        <p class="canary">canary <span class="mono">harbor-canary-64c4adbd-4a3f-4759-b463-648a74711fa8</span></p>
+        <div class="twocol">
+          <div>
+            <h4>Raw nop grade summary <span class="hint">reward must be 0.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_mutex_options&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 0,
+  &quot;f2p_total&quot;: 12,
+  &quot;reward&quot;: 0.0
+}</pre>
+          </div>
+          <div>
+            <h4>Raw oracle grade summary <span class="hint">reward must be 1.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_mutex_options&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 12,
+  &quot;f2p_total&quot;: 12,
+  &quot;reward&quot;: 1.0
+}</pre>
+          </div>
+        </div>
+        <h4>harbor lint <span class="hint">exit 0</span></h4>
+        <pre class="json">CMD: harbor lint generated_tasks/click_mutex_options
+EXIT: 0
+--- OUTPUT ---</pre>
+        <h4>AST mutation runs <span class="hint">3/3 killed</span></h4>
+        <div class="table-wrap">
+          <table class="data compact">
+            <thead><tr><th>Mutant</th><th>Operator</th><th>Injected change</th><th>Result</th><th>Exit</th></tr></thead>
+            <tbody><tr><td class="mono">M1_condition_invert</td><td class="mono">condition_invert</td><td>Invert if-condition `source is None or source == ParameterSource.DEFAULT` at line 1405</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr><tr><td class="mono">M2_boolop_flip</td><td class="mono">boolop_flip</td><td>Flip boolean operator at line 1405</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr><tr><td class="mono">M3_relational_flip</td><td class="mono">relational_flip</td><td>Flip comparison operator Is -&gt; IsNot at line 1405</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr></tbody>
+          </table>
+        </div>
+        <details class="logbox"><summary>M1_condition_invert · condition_invert · exit 1</summary><pre>de
+
+/tests/test_feature_click_mutex_options.py:75: AssertionError
+_____________________ test_mutex_group_with_three_options ______________________
+
+    def test_mutex_group_with_three_options():
+        @click.command()
+        @click.option(&quot;--a&quot;, mutex_group=&quot;g1&quot;)
+        @click.option(&quot;--b&quot;, mutex_group=&quot;g1&quot;)
+        @click.option(&quot;--c&quot;, mutex_group=&quot;g1&quot;)
+        def cli(a, b, c):
+            pass
+        runner = CliRunner()
+        result = runner.invoke(cli, [&quot;--a&quot;, &quot;1&quot;, &quot;--c&quot;, &quot;3&quot;])
+&gt;       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+/tests/test_feature_click_mutex_options.py:120: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_mutex_options.py::test_mutex_group_conflict
+FAILED ../tests/test_feature_click_mutex_options.py::test_requires_missing_dependency
+FAILED ../tests/test_feature_click_mutex_options.py::test_default_values_ignored_for_mutex
+FAILED ../tests/test_feature_click_mutex_options.py::test_env_var_source_awareness
+FAILED ../tests/test_feature_click_mutex_options.py::test_mutex_group_with_three_options
+5 failed, 7 passed in 0.23s</pre></details><details class="logbox"><summary>M2_boolop_flip · boolop_flip · exit 1</summary><pre>ass
+        runner = CliRunner()
+        result = runner.invoke(cli, [&quot;--b&quot;, &quot;val&quot;])
+&gt;       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+/tests/test_feature_click_mutex_options.py:34: AssertionError
+____________________ test_default_values_ignored_for_mutex _____________________
+
+    def test_default_values_ignored_for_mutex():
+        @click.command()
+        @click.option(&quot;--a&quot;, default=&quot;1&quot;, mutex_group=&quot;g1&quot;)
+        @click.option(&quot;--b&quot;, default=&quot;2&quot;, mutex_group=&quot;g1&quot;)
+        def cli(a, b):
+            return f&quot;{a}-{b}&quot;
+        runner = CliRunner()
+        result = runner.invoke(cli, [], standalone_mode=False)
+&gt;       assert result.return_value == &quot;1-2&quot;
+E       assert None == &#x27;1-2&#x27;
+E        +  where None = &lt;Result UsageError(&quot;Options &#x27;a&#x27; and &#x27;b&#x27; are mutually exclusive&quot;)&gt;.return_value
+
+/tests/test_feature_click_mutex_options.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_mutex_options.py::test_requires_missing_dependency
+FAILED ../tests/test_feature_click_mutex_options.py::test_default_values_ignored_for_mutex
+2 failed, 10 passed in 0.30s</pre></details><details class="logbox"><summary>M3_relational_flip · relational_flip · exit 1</summary><pre>ert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+/tests/test_feature_click_mutex_options.py:75: AssertionError
+_____________________ test_mutex_group_with_three_options ______________________
+
+    def test_mutex_group_with_three_options():
+        @click.command()
+        @click.option(&quot;--a&quot;, mutex_group=&quot;g1&quot;)
+        @click.option(&quot;--b&quot;, mutex_group=&quot;g1&quot;)
+        @click.option(&quot;--c&quot;, mutex_group=&quot;g1&quot;)
+        def cli(a, b, c):
+            pass
+        runner = CliRunner()
+        result = runner.invoke(cli, [&quot;--a&quot;, &quot;1&quot;, &quot;--c&quot;, &quot;3&quot;])
+&gt;       assert result.exit_code != 0
+E       assert 0 != 0
+E        +  where 0 = &lt;Result okay&gt;.exit_code
+
+/tests/test_feature_click_mutex_options.py:120: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_mutex_options.py::test_mutex_group_conflict
+FAILED ../tests/test_feature_click_mutex_options.py::test_requires_missing_dependency
+FAILED ../tests/test_feature_click_mutex_options.py::test_env_var_source_awareness
+FAILED ../tests/test_feature_click_mutex_options.py::test_mutex_group_with_three_options
+4 failed, 8 passed in 0.35s</pre></details>
+        <p class="links">
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/tree/main/generated_tasks/click_mutex_options" target="_blank" rel="noopener">task package on GitHub</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_mutex_options/instruction.md" target="_blank" rel="noopener">instruction.md</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_mutex_options/solution/fix.patch" target="_blank" rel="noopener">fix.patch</a>
+        </p>
+      </div>
+    </details>
+    
+    <details class="card task" id="task-click_bytesize_type" >
+      <summary class="task-head">
+        <span class="task-title"><span class="mono accent">click_bytesize_type</span><span class="sub">Custom Type Conversion System</span></span>
+        <span class="pill ok">CERTIFIED</span>
+      </summary>
+      <div class="task-body">
+        <p class="task-desc">ByteSize ParamType with Decimal/IEC Units and Bounds Validation</p>
+        <div class="minigrid">
+          <div><span class="k">nop reward</span><span class="v mono">0.0</span></div>
+          <div><span class="k">oracle reward</span><span class="v mono">1.0</span></div>
+          <div><span class="k">F2P tests</span><span class="v mono">12</span></div>
+          <div><span class="k">P2P tests</span><span class="v mono">192</span></div>
+          <div><span class="k">repair retries</span><span class="v mono">1</span></div>
+          <div><span class="k">upstream absent</span><span class="v"><span class="pill ok">verified</span></span></div>
+        </div>
+        <p class="canary">canary <span class="mono">harbor-canary-300aa375-6e39-41a6-a917-5d8274ba7e3b</span></p>
+        <div class="twocol">
+          <div>
+            <h4>Raw nop grade summary <span class="hint">reward must be 0.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_bytesize_type&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 0,
+  &quot;f2p_total&quot;: 12,
+  &quot;reward&quot;: 0.0
+}</pre>
+          </div>
+          <div>
+            <h4>Raw oracle grade summary <span class="hint">reward must be 1.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_bytesize_type&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 12,
+  &quot;f2p_total&quot;: 12,
+  &quot;reward&quot;: 1.0
+}</pre>
+          </div>
+        </div>
+        <h4>harbor lint <span class="hint">exit 0</span></h4>
+        <pre class="json">CMD: harbor lint generated_tasks/click_bytesize_type
+EXIT: 0
+--- OUTPUT ---</pre>
+        <h4>AST mutation runs <span class="hint">3/3 killed</span></h4>
+        <div class="table-wrap">
+          <table class="data compact">
+            <thead><tr><th>Mutant</th><th>Operator</th><th>Injected change</th><th>Result</th><th>Exit</th></tr></thead>
+            <tbody><tr><td class="mono">M1_condition_invert</td><td class="mono">condition_invert</td><td>Invert if-condition `min_bytes is not None and min_bytes &lt; 0` at line 897</td><td><span class="pill ok">killed</span></td><td class="mono">2</td></tr><tr><td class="mono">M2_boolop_flip</td><td class="mono">boolop_flip</td><td>Flip boolean operator at line 897</td><td><span class="pill ok">killed</span></td><td class="mono">2</td></tr><tr><td class="mono">M3_relational_flip</td><td class="mono">relational_flip</td><td>Flip comparison operator IsNot -&gt; Is at line 897</td><td><span class="pill ok">killed</span></td><td class="mono">2</td></tr></tbody>
+          </table>
+        </div>
+        <details class="logbox"><summary>M1_condition_invert · condition_invert · exit 2</summary><pre>==================================== ERRORS ====================================
+_____________ ERROR collecting test_feature_click_bytesize_type.py _____________
+/tests/test_feature_click_bytesize_type.py:2: in &lt;module&gt;
+    import click
+src/click/__init__.py:10: in &lt;module&gt;
+    from .core import Argument as Argument
+src/click/core.py:23: in &lt;module&gt;
+    from . import types
+src/click/types.py:1522: in &lt;module&gt;
+    BYTESIZE: t.Final[ByteSize] = ByteSize()
+                                  ^^^^^^^^^^
+src/click/types.py:898: in __init__
+    raise ValueError(&quot;min_bytes must be &gt;= 0&quot;)
+E   ValueError: min_bytes must be &gt;= 0
+=========================== short test summary info ============================
+ERROR ../tests/test_feature_click_bytesize_type.py - ValueError: min_bytes mu...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.25s</pre></details><details class="logbox"><summary>M2_boolop_flip · boolop_flip · exit 2</summary><pre>==================================== ERRORS ====================================
+_____________ ERROR collecting test_feature_click_bytesize_type.py _____________
+/tests/test_feature_click_bytesize_type.py:2: in &lt;module&gt;
+    import click
+src/click/__init__.py:10: in &lt;module&gt;
+    from .core import Argument as Argument
+src/click/core.py:23: in &lt;module&gt;
+    from . import types
+src/click/types.py:1522: in &lt;module&gt;
+    BYTESIZE: t.Final[ByteSize] = ByteSize()
+                                  ^^^^^^^^^^
+src/click/types.py:897: in __init__
+    if (min_bytes is not None or min_bytes &lt; 0):
+                                 ^^^^^^^^^^^^^
+E   TypeError: &#x27;&lt;&#x27; not supported between instances of &#x27;NoneType&#x27; and &#x27;int&#x27;
+=========================== short test summary info ============================
+ERROR ../tests/test_feature_click_bytesize_type.py - TypeError: &#x27;&lt;&#x27; not suppo...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.34s</pre></details><details class="logbox"><summary>M3_relational_flip · relational_flip · exit 2</summary><pre>==================================== ERRORS ====================================
+_____________ ERROR collecting test_feature_click_bytesize_type.py _____________
+/tests/test_feature_click_bytesize_type.py:2: in &lt;module&gt;
+    import click
+src/click/__init__.py:10: in &lt;module&gt;
+    from .core import Argument as Argument
+src/click/core.py:23: in &lt;module&gt;
+    from . import types
+src/click/types.py:1522: in &lt;module&gt;
+    BYTESIZE: t.Final[ByteSize] = ByteSize()
+                                  ^^^^^^^^^^
+src/click/types.py:897: in __init__
+    if (min_bytes is None) and min_bytes &lt; 0:
+                               ^^^^^^^^^^^^^
+E   TypeError: &#x27;&lt;&#x27; not supported between instances of &#x27;NoneType&#x27; and &#x27;int&#x27;
+=========================== short test summary info ============================
+ERROR ../tests/test_feature_click_bytesize_type.py - TypeError: &#x27;&lt;&#x27; not suppo...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.24s</pre></details>
+        <p class="links">
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/tree/main/generated_tasks/click_bytesize_type" target="_blank" rel="noopener">task package on GitHub</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_bytesize_type/instruction.md" target="_blank" rel="noopener">instruction.md</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_bytesize_type/solution/fix.patch" target="_blank" rel="noopener">fix.patch</a>
+        </p>
+      </div>
+    </details>
+    
+    <details class="card task" id="task-click_help_sections" >
+      <summary class="task-head">
+        <span class="task-title"><span class="mono accent">click_help_sections</span><span class="sub">Help Formatting &amp; Presentation</span></span>
+        <span class="pill ok">CERTIFIED</span>
+      </summary>
+      <div class="task-body">
+        <p class="task-desc">Declarative Option Grouping into Named Help Sections</p>
+        <div class="minigrid">
+          <div><span class="k">nop reward</span><span class="v mono">0.0</span></div>
+          <div><span class="k">oracle reward</span><span class="v mono">1.0</span></div>
+          <div><span class="k">F2P tests</span><span class="v mono">11</span></div>
+          <div><span class="k">P2P tests</span><span class="v mono">192</span></div>
+          <div><span class="k">repair retries</span><span class="v mono">2</span></div>
+          <div><span class="k">upstream absent</span><span class="v"><span class="pill ok">verified</span></span></div>
+        </div>
+        <p class="canary">canary <span class="mono">harbor-canary-54f4508b-3f27-4bd1-afb4-978edf0f7da4</span></p>
+        <div class="twocol">
+          <div>
+            <h4>Raw nop grade summary <span class="hint">reward must be 0.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_help_sections&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 0,
+  &quot;f2p_total&quot;: 11,
+  &quot;reward&quot;: 0.0
+}</pre>
+          </div>
+          <div>
+            <h4>Raw oracle grade summary <span class="hint">reward must be 1.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_help_sections&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 11,
+  &quot;f2p_total&quot;: 11,
+  &quot;reward&quot;: 1.0
+}</pre>
+          </div>
+        </div>
+        <h4>harbor lint <span class="hint">exit 0</span></h4>
+        <pre class="json">CMD: harbor lint generated_tasks/click_help_sections
+EXIT: 0
+--- OUTPUT ---</pre>
+        <h4>AST mutation runs <span class="hint">3/3 killed</span></h4>
+        <div class="table-wrap">
+          <table class="data compact">
+            <thead><tr><th>Mutant</th><th>Operator</th><th>Injected change</th><th>Result</th><th>Exit</th></tr></thead>
+            <tbody><tr><td class="mono">M1_condition_invert</td><td class="mono">condition_invert</td><td>Invert if-condition `rv is not None and (not isinstance(param, Argument))` at line 1303</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr><tr><td class="mono">M2_relational_flip</td><td class="mono">relational_flip</td><td>Flip comparison operator Is -&gt; IsNot at line 1308</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr><tr><td class="mono">M3_condition_invert</td><td class="mono">condition_invert</td><td>Invert if-condition `section is None` at line 1308</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr></tbody>
+          </table>
+        </div>
+        <details class="logbox"><summary>M1_condition_invert · condition_invert · exit 1</summary><pre> &#x27;Usage: cli [OPTIONS]\n&#x27;
+E        +  where &#x27;Usage: cli [OPTIONS]\n&#x27; = &lt;Result okay&gt;.output
+
+/tests/test_feature_click_help_sections.py:112: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_basic_grouping
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_sections
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_mixed_with_default
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_hidden_option_exclusion
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_ordering_by_first_appearance
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_none_is_default
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_interaction_with_arguments
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_formatting_preservation
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_options_same_section
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_empty_string_as_header
+10 failed, 1 passed in 0.43s</pre></details><details class="logbox"><summary>M2_relational_flip · relational_flip · exit 1</summary><pre>or: assert 0 == 1
+E        +  where 0 = &lt;built-in method count of str object at 0x781f49108710&gt;(&#x27;Group&#x27;)
+E        +    where &lt;built-in method count of str object at 0x781f49108710&gt; = &#x27;Usage: cli [OPTIONS]\n\nOptions:\n  --o1 TEXT  O1\n  --o2 TEXT  O2\n\nNone:\n  --help  Show this message and exit.\n&#x27;.count
+E        +      where &#x27;Usage: cli [OPTIONS]\n\nOptions:\n  --o1 TEXT  O1\n  --o2 TEXT  O2\n\nNone:\n  --help  Show this message and exit.\n&#x27; = &lt;Result okay&gt;.output
+
+/tests/test_feature_click_help_sections.py:102: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_basic_grouping
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_sections
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_none_is_default
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_interaction_with_arguments
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_formatting_preservation
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_options_same_section
+6 failed, 5 passed in 0.30s</pre></details><details class="logbox"><summary>M3_condition_invert · condition_invert · exit 1</summary><pre>or: assert 0 == 1
+E        +  where 0 = &lt;built-in method count of str object at 0x7ea699060710&gt;(&#x27;Group&#x27;)
+E        +    where &lt;built-in method count of str object at 0x7ea699060710&gt; = &#x27;Usage: cli [OPTIONS]\n\nOptions:\n  --o1 TEXT  O1\n  --o2 TEXT  O2\n\nNone:\n  --help  Show this message and exit.\n&#x27;.count
+E        +      where &#x27;Usage: cli [OPTIONS]\n\nOptions:\n  --o1 TEXT  O1\n  --o2 TEXT  O2\n\nNone:\n  --help  Show this message and exit.\n&#x27; = &lt;Result okay&gt;.output
+
+/tests/test_feature_click_help_sections.py:102: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_basic_grouping
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_sections
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_none_is_default
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_interaction_with_arguments
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_formatting_preservation
+FAILED ../tests/test_feature_click_help_sections.py::test_help_section_multiple_options_same_section
+6 failed, 5 passed in 0.35s</pre></details>
+        <p class="links">
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/tree/main/generated_tasks/click_help_sections" target="_blank" rel="noopener">task package on GitHub</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_help_sections/instruction.md" target="_blank" rel="noopener">instruction.md</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_help_sections/solution/fix.patch" target="_blank" rel="noopener">fix.patch</a>
+        </p>
+      </div>
+    </details>
+    
+    <details class="card task" id="task-click_command_aliases" >
+      <summary class="task-head">
+        <span class="task-title"><span class="mono accent">click_command_aliases</span><span class="sub">Command Dispatch &amp; Shell Completion</span></span>
+        <span class="pill ok">CERTIFIED</span>
+      </summary>
+      <div class="task-body">
+        <p class="task-desc">Native Command Aliases in Group Dispatch, Help, and Shell Completion</p>
+        <div class="minigrid">
+          <div><span class="k">nop reward</span><span class="v mono">0.0</span></div>
+          <div><span class="k">oracle reward</span><span class="v mono">1.0</span></div>
+          <div><span class="k">F2P tests</span><span class="v mono">12</span></div>
+          <div><span class="k">P2P tests</span><span class="v mono">192</span></div>
+          <div><span class="k">repair retries</span><span class="v mono">2</span></div>
+          <div><span class="k">upstream absent</span><span class="v"><span class="pill ok">verified</span></span></div>
+        </div>
+        <p class="canary">canary <span class="mono">harbor-canary-f71de353-5dd6-4e7c-b0bb-75af31614b66</span></p>
+        <div class="twocol">
+          <div>
+            <h4>Raw nop grade summary <span class="hint">reward must be 0.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_command_aliases&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 0,
+  &quot;f2p_total&quot;: 12,
+  &quot;reward&quot;: 0.0
+}</pre>
+          </div>
+          <div>
+            <h4>Raw oracle grade summary <span class="hint">reward must be 1.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_command_aliases&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 12,
+  &quot;f2p_total&quot;: 12,
+  &quot;reward&quot;: 1.0
+}</pre>
+          </div>
+        </div>
+        <h4>harbor lint <span class="hint">exit 0</span></h4>
+        <pre class="json">CMD: harbor lint generated_tasks/click_command_aliases
+EXIT: 0
+--- OUTPUT ---</pre>
+        <h4>AST mutation runs <span class="hint">3/3 killed</span></h4>
+        <div class="table-wrap">
+          <table class="data compact">
+            <thead><tr><th>Mutant</th><th>Operator</th><th>Injected change</th><th>Result</th><th>Exit</th></tr></thead>
+            <tbody><tr><td class="mono">M1_condition_invert</td><td class="mono">condition_invert</td><td>Invert if-condition `aliases is not None` at line 1815</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr><tr><td class="mono">M2_relational_flip</td><td class="mono">relational_flip</td><td>Flip comparison operator IsNot -&gt; Is at line 1815</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr><tr><td class="mono">M3_boolop_flip</td><td class="mono">boolop_flip</td><td>Flip boolean operator at line 1819</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr></tbody>
+          </table>
+        </div>
+        <details class="logbox"><summary>M1_condition_invert · condition_invert · exit 1</summary><pre>AssertionError: assert None is &lt;Command target&gt;
+E        +  where None = get_command(&lt;click.core.Context object at 0x73d5f414eb70&gt;, &#x27;alias&#x27;)
+E        +    where get_command = &lt;Group cli&gt;.get_command
+
+/tests/test_feature_click_command_aliases.py:102: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_command_aliases.py::test_alias_invocation
+FAILED ../tests/test_feature_click_command_aliases.py::test_alias_override - ...
+FAILED ../tests/test_feature_click_command_aliases.py::test_collision_name_alias
+FAILED ../tests/test_feature_click_command_aliases.py::test_collision_alias_alias
+FAILED ../tests/test_feature_click_command_aliases.py::test_invalid_alias_whitespace
+FAILED ../tests/test_feature_click_command_aliases.py::test_help_output_format
+FAILED ../tests/test_feature_click_command_aliases.py::test_shell_completion_includes_aliases
+FAILED ../tests/test_feature_click_command_aliases.py::test_context_invoked_subcommand
+FAILED ../tests/test_feature_click_command_aliases.py::test_multiple_aliases
+FAILED ../tests/test_feature_click_command_aliases.py::test_get_command_resolution
+10 failed, 2 passed in 0.89s</pre></details><details class="logbox"><summary>M2_relational_flip · relational_flip · exit 1</summary><pre>AssertionError: assert None is &lt;Command target&gt;
+E        +  where None = get_command(&lt;click.core.Context object at 0x7c9393cdb5c0&gt;, &#x27;alias&#x27;)
+E        +    where get_command = &lt;Group cli&gt;.get_command
+
+/tests/test_feature_click_command_aliases.py:102: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_command_aliases.py::test_alias_invocation
+FAILED ../tests/test_feature_click_command_aliases.py::test_alias_override - ...
+FAILED ../tests/test_feature_click_command_aliases.py::test_collision_name_alias
+FAILED ../tests/test_feature_click_command_aliases.py::test_collision_alias_alias
+FAILED ../tests/test_feature_click_command_aliases.py::test_invalid_alias_whitespace
+FAILED ../tests/test_feature_click_command_aliases.py::test_help_output_format
+FAILED ../tests/test_feature_click_command_aliases.py::test_shell_completion_includes_aliases
+FAILED ../tests/test_feature_click_command_aliases.py::test_context_invoked_subcommand
+FAILED ../tests/test_feature_click_command_aliases.py::test_multiple_aliases
+FAILED ../tests/test_feature_click_command_aliases.py::test_get_command_resolution
+10 failed, 2 passed in 0.89s</pre></details><details class="logbox"><summary>M3_boolop_flip · boolop_flip · exit 1</summary><pre>....F.......                                                             [100%]
+=================================== FAILURES ===================================
+________________________ test_invalid_alias_whitespace _________________________
+
+    def test_invalid_alias_whitespace():
+        @click.group()
+        def cli(): pass
+&gt;       with pytest.raises(ValueError, match=&#x27;empty&#x27;):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class &#x27;ValueError&#x27;&gt;
+
+/tests/test_feature_click_command_aliases.py:41: Failed
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_command_aliases.py::test_invalid_alias_whitespace
+1 failed, 11 passed in 0.37s</pre></details>
+        <p class="links">
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/tree/main/generated_tasks/click_command_aliases" target="_blank" rel="noopener">task package on GitHub</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_command_aliases/instruction.md" target="_blank" rel="noopener">instruction.md</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_command_aliases/solution/fix.patch" target="_blank" rel="noopener">fix.patch</a>
+        </p>
+      </div>
+    </details>
+    
+    <details class="card task" id="task-click_lifecycle_hooks" >
+      <summary class="task-head">
+        <span class="task-title"><span class="mono accent">click_lifecycle_hooks</span><span class="sub">Execution Lifecycle &amp; Testing Observability</span></span>
+        <span class="pill ok">CERTIFIED</span>
+      </summary>
+      <div class="task-body">
+        <p class="task-desc">Command Execution Lifecycle Hooks (before_invoke / after_invoke)</p>
+        <div class="minigrid">
+          <div><span class="k">nop reward</span><span class="v mono">0.0</span></div>
+          <div><span class="k">oracle reward</span><span class="v mono">1.0</span></div>
+          <div><span class="k">F2P tests</span><span class="v mono">13</span></div>
+          <div><span class="k">P2P tests</span><span class="v mono">192</span></div>
+          <div><span class="k">repair retries</span><span class="v mono">1</span></div>
+          <div><span class="k">upstream absent</span><span class="v"><span class="pill ok">verified</span></span></div>
+        </div>
+        <p class="canary">canary <span class="mono">harbor-canary-4241e6ed-bd75-49ae-8966-6e1792f37e19</span></p>
+        <div class="twocol">
+          <div>
+            <h4>Raw nop grade summary <span class="hint">reward must be 0.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_lifecycle_hooks&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 0,
+  &quot;f2p_total&quot;: 13,
+  &quot;reward&quot;: 0.0
+}</pre>
+          </div>
+          <div>
+            <h4>Raw oracle grade summary <span class="hint">reward must be 1.0</span></h4>
+            <pre class="json">{
+  &quot;task_id&quot;: &quot;click_lifecycle_hooks&quot;,
+  &quot;p2p_passed&quot;: 192,
+  &quot;p2p_total&quot;: 192,
+  &quot;p2p_failed&quot;: 0,
+  &quot;f2p_passed&quot;: 13,
+  &quot;f2p_total&quot;: 13,
+  &quot;reward&quot;: 1.0
+}</pre>
+          </div>
+        </div>
+        <h4>harbor lint <span class="hint">exit 0</span></h4>
+        <pre class="json">CMD: harbor lint generated_tasks/click_lifecycle_hooks
+EXIT: 0
+--- OUTPUT ---</pre>
+        <h4>AST mutation runs <span class="hint">3/3 killed</span></h4>
+        <div class="table-wrap">
+          <table class="data compact">
+            <thead><tr><th>Mutant</th><th>Operator</th><th>Injected change</th><th>Result</th><th>Exit</th></tr></thead>
+            <tbody><tr><td class="mono">M1_condition_invert</td><td class="mono">condition_invert</td><td>Invert if-condition `self.callback is not None` at line 1430</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr><tr><td class="mono">M2_relational_flip</td><td class="mono">relational_flip</td><td>Flip comparison operator IsNot -&gt; Is at line 1436</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr><tr><td class="mono">M3_condition_invert</td><td class="mono">condition_invert</td><td>Invert if-condition `new_rv is not None` at line 1436</td><td><span class="pill ok">killed</span></td><td class="mono">1</td></tr></tbody>
+          </table>
+        </div>
+        <details class="logbox"><summary>M1_condition_invert · condition_invert · exit 1</summary><pre>
+    new_rv = hook(ctx, rv)
+             ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ctx = &lt;click.core.Context object at 0x79d27a7757f0&gt;, res = None
+
+    @cmd.after_invoke
+    def hook(ctx, res):
+&gt;       return res + 5
+               ^^^^^^^
+E       TypeError: unsupported operand type(s) for +: &#x27;NoneType&#x27; and &#x27;int&#x27;
+
+/tests/test_feature_click_lifecycle_hooks.py:94: TypeError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_before_invoke_registration_and_execution
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_registration_and_execution
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_fifo_order
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_result_transformation
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_no_transformation_on_none
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_skipped_on_exception
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_decorator_syntax
+7 failed, 6 passed in 0.68s</pre></details><details class="logbox"><summary>M2_relational_flip · relational_flip · exit 1</summary><pre> &lt;click.testing.CliRunner object at 0x7a0612703500&gt;
+
+    def test_hooks_interaction_with_standalone_mode_false(runner):
+        cmd = Command(&quot;test&quot;, callback=lambda: &quot;final&quot;)
+        cmd.after_invoke(lambda ctx, res: &quot;transformed&quot;)
+        result = runner.invoke(cmd, standalone_mode=False)
+&gt;       assert result.return_value == &quot;transformed&quot;
+E       AssertionError: assert &#x27;final&#x27; == &#x27;transformed&#x27;
+E         
+E         - transformed
+E         + final
+
+/tests/test_feature_click_lifecycle_hooks.py:102: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_registration_and_execution
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_fifo_order
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_result_transformation
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_no_transformation_on_none
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_decorator_syntax
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_hooks_interaction_with_standalone_mode_false
+6 failed, 7 passed in 0.55s</pre></details><details class="logbox"><summary>M3_condition_invert · condition_invert · exit 1</summary><pre> &lt;click.testing.CliRunner object at 0x7a007a2b34d0&gt;
+
+    def test_hooks_interaction_with_standalone_mode_false(runner):
+        cmd = Command(&quot;test&quot;, callback=lambda: &quot;final&quot;)
+        cmd.after_invoke(lambda ctx, res: &quot;transformed&quot;)
+        result = runner.invoke(cmd, standalone_mode=False)
+&gt;       assert result.return_value == &quot;transformed&quot;
+E       AssertionError: assert &#x27;final&#x27; == &#x27;transformed&#x27;
+E         
+E         - transformed
+E         + final
+
+/tests/test_feature_click_lifecycle_hooks.py:102: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_registration_and_execution
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_fifo_order
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_result_transformation
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_no_transformation_on_none
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_after_invoke_decorator_syntax
+FAILED ../tests/test_feature_click_lifecycle_hooks.py::test_hooks_interaction_with_standalone_mode_false
+6 failed, 7 passed in 0.37s</pre></details>
+        <p class="links">
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/tree/main/generated_tasks/click_lifecycle_hooks" target="_blank" rel="noopener">task package on GitHub</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_lifecycle_hooks/instruction.md" target="_blank" rel="noopener">instruction.md</a>
+          <a href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/click_lifecycle_hooks/solution/fix.patch" target="_blank" rel="noopener">fix.patch</a>
+        </p>
+      </div>
+    </details>
+    
+</section>
+
+<section id="mutation">
+  <h2>AST mutation hardening</h2>
+  <div class="card">
+    <p style="margin-top:0">Each mutant is a real AST rewrite of the newly added feature code, injected inside the task's Docker container. A mutant is <b>killed</b> when the generated feature tests fail on it. Total: <b>15/15 killed</b>.</p>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Task</th><th>Mutants</th><th>Killed</th><th>Initial kill rate</th><th>Final kill rate</th><th>Hardening rounds</th></tr></thead>
+        <tbody>
+        <tr><td class="mono">click_mutex_options</td><td class="mono">3</td><td class="mono">3</td><td class="mono">1.0</td><td class="mono">1.0</td><td class="mono">0</td></tr><tr><td class="mono">click_bytesize_type</td><td class="mono">3</td><td class="mono">3</td><td class="mono">1.0</td><td class="mono">1.0</td><td class="mono">0</td></tr><tr><td class="mono">click_help_sections</td><td class="mono">3</td><td class="mono">3</td><td class="mono">1.0</td><td class="mono">1.0</td><td class="mono">0</td></tr><tr><td class="mono">click_command_aliases</td><td class="mono">3</td><td class="mono">3</td><td class="mono">1.0</td><td class="mono">1.0</td><td class="mono">0</td></tr><tr><td class="mono">click_lifecycle_hooks</td><td class="mono">3</td><td class="mono">3</td><td class="mono">1.0</td><td class="mono">1.0</td><td class="mono">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:10px">Note: the last two tasks were finalized after the original pipeline run; Stage 6 was re-executed against their already-certified packages. Raw transcript: <span class="mono">evidence/logs/mutation_finish_cli.log</span>.</p>
+  </div>
+</section>
+
+<section id="diversity">
+  <h2>Five disjoint subsystems + upstream-absence proof</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Task</th><th>Subsystem</th><th>Target files</th><th>Upstream at base_commit</th><th>Public API items</th></tr></thead>
+      <tbody><tr><td class="mono">click_mutex_options</td><td>Parameter Constraint Engine</td><td class="mono small">src/click/core.py, src/click/decorators.py</td><td><span class="pill ok">absent upstream</span></td><td class="mono">4</td></tr><tr><td class="mono">click_bytesize_type</td><td>Custom Type Conversion System</td><td class="mono small">src/click/types.py, src/click/__init__.py</td><td><span class="pill ok">absent upstream</span></td><td class="mono">4</td></tr><tr><td class="mono">click_help_sections</td><td>Help Formatting &amp; Presentation</td><td class="mono small">src/click/core.py, src/click/formatting.py</td><td><span class="pill ok">absent upstream</span></td><td class="mono">3</td></tr><tr><td class="mono">click_command_aliases</td><td>Command Dispatch &amp; Shell Completion</td><td class="mono small">src/click/core.py, src/click/shell_completion.py</td><td><span class="pill ok">absent upstream</span></td><td class="mono">5</td></tr><tr><td class="mono">click_lifecycle_hooks</td><td>Execution Lifecycle &amp; Testing Observability</td><td class="mono small">src/click/core.py, src/click/testing.py</td><td><span class="pill ok">absent upstream</span></td><td class="mono">4</td></tr></tbody>
+    </table>
+  </div>
+  <h3>Pairwise overlap check</h3>
+  <div class="table-wrap">
+    <table class="data compact">
+      <thead><tr><th>Pair</th><th>Subsystems</th><th>Shared target files</th><th>Behavioral overlap</th></tr></thead>
+      <tbody><tr><td class="mono">click_mutex_options vs click_bytesize_type</td><td><span class="pill ok">disjoint</span></td><td class="mono small">—</td><td class="mono">0</td></tr><tr><td class="mono">click_mutex_options vs click_help_sections</td><td><span class="pill ok">disjoint</span></td><td class="mono small">src/click/core.py</td><td class="mono">0</td></tr><tr><td class="mono">click_mutex_options vs click_command_aliases</td><td><span class="pill ok">disjoint</span></td><td class="mono small">src/click/core.py</td><td class="mono">0</td></tr><tr><td class="mono">click_mutex_options vs click_lifecycle_hooks</td><td><span class="pill ok">disjoint</span></td><td class="mono small">src/click/core.py</td><td class="mono">0</td></tr><tr><td class="mono">click_bytesize_type vs click_help_sections</td><td><span class="pill ok">disjoint</span></td><td class="mono small">—</td><td class="mono">0</td></tr><tr><td class="mono">click_bytesize_type vs click_command_aliases</td><td><span class="pill ok">disjoint</span></td><td class="mono small">—</td><td class="mono">0</td></tr><tr><td class="mono">click_bytesize_type vs click_lifecycle_hooks</td><td><span class="pill ok">disjoint</span></td><td class="mono small">—</td><td class="mono">0</td></tr><tr><td class="mono">click_help_sections vs click_command_aliases</td><td><span class="pill ok">disjoint</span></td><td class="mono small">src/click/core.py</td><td class="mono">0</td></tr><tr><td class="mono">click_help_sections vs click_lifecycle_hooks</td><td><span class="pill ok">disjoint</span></td><td class="mono small">src/click/core.py</td><td class="mono">0</td></tr><tr><td class="mono">click_command_aliases vs click_lifecycle_hooks</td><td><span class="pill ok">disjoint</span></td><td class="mono small">src/click/core.py</td><td class="mono">0</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="report">
+  <h2>Consolidated validation report</h2>
+  <div class="report"><h3>Validation Evidence &amp; Judge Audit Report</h3>
+<ul>
+<li><strong>Generated At (UTC)</strong>: <code>2026-12-06T17:35:32.651586+00:00</code></li>
+<li><strong>Repository</strong>: <code>https://github.com/pallets/click</code> @ <code>8.5.1</code></li>
+<li><strong>Base Commit (40-char SHA)</strong>: <code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code></li>
+<li><strong>LLM Provider / Model</strong>: <code>gemini</code> / <code>gemini-3.1-flash-lite-preview</code></li>
+<li><strong>Baseline P2P Regression Tests</strong>: <code>192</code></li>
+</ul>
+<h4>Task Matrix Scorecard</h4>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Task ID</th><th>Subsystem</th><th><code>harbor lint</code></th><th><code>nop</code> Reward</th><th><code>oracle</code> Reward</th><th>F2P</th><th>P2P</th><th>Repair Retries</th><th>Mutation Kill Rate</th></tr></thead><tbody>
+<tr><td><code>click_mutex_options</code></td><td>Parameter Constraint Engine</td><td>PASS</td><td><code>0.0</code></td><td><code>1.0</code></td><td>12</td><td>192</td><td>3</td><td>3/3 (100%)</td></tr>
+<tr><td><code>click_bytesize_type</code></td><td>Custom Type Conversion System</td><td>PASS</td><td><code>0.0</code></td><td><code>1.0</code></td><td>12</td><td>192</td><td>1</td><td>3/3 (100%)</td></tr>
+<tr><td><code>click_help_sections</code></td><td>Help Formatting &amp; Presentation</td><td>PASS</td><td><code>0.0</code></td><td><code>1.0</code></td><td>11</td><td>192</td><td>2</td><td>3/3 (100%)</td></tr>
+<tr><td><code>click_command_aliases</code></td><td>Command Dispatch &amp; Shell Completion</td><td>PASS</td><td><code>0.0</code></td><td><code>1.0</code></td><td>12</td><td>192</td><td>2</td><td>3/3 (100%)</td></tr>
+<tr><td><code>click_lifecycle_hooks</code></td><td>Execution Lifecycle &amp; Testing Observability</td><td>PASS</td><td><code>0.0</code></td><td><code>1.0</code></td><td>13</td><td>192</td><td>1</td><td>3/3 (100%)</td></tr>
+</tbody></table></div>
+<blockquote><strong>Mutation finalization note (2026-12-08)</strong>: The two tasks previously marked <code>skipped</code> were completed with real Stage 6 AST mutation runs against their existing certified packages. Each task produced 3 distinct mutants; all 6 were killed (exit codes 1) by the generated feature tests inside Docker. Raw run transcript: <code>evidence/logs/mutation_finish_cli.log</code>. The scorecard above is now 5/5 tasks with 15/15 mutants killed.</blockquote>
+<h4>Summary Metrics</h4>
+<ul>
+<li><strong>First-Pass Yield</strong>: 0/5 (0.0%)</li>
+<li><strong>Final Pass Rate</strong>: 5/5 (100.0%)</li>
+<li><strong>Total Repair Retries</strong>: 9</li>
+<li><strong>Total Pipeline Runtime</strong>: 369.7s</li>
+</ul></div>
+</section>
+
+<section id="evidence">
+  <h2>Evidence index</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Path</th><th>Contents</th><th>Size</th></tr></thead>
+      <tbody><tr><td><a class="mono" href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/evidence/telemetry.json" target="_blank" rel="noopener">evidence/telemetry.json</a></td><td>Per-task attempts, rewards, retries, canary GUIDs</td><td class="mono">57.0 KB</td></tr><tr><td><a class="mono" href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/evidence/mutation_report.json" target="_blank" rel="noopener">evidence/mutation_report.json</a></td><td>Per-mutant diff metadata, kill result, log excerpt</td><td class="mono">28.9 KB</td></tr><tr><td><a class="mono" href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/evidence/diversity_matrix.json" target="_blank" rel="noopener">evidence/diversity_matrix.json</a></td><td>Subsystem disjointness + upstream-absence proof</td><td class="mono">8.0 KB</td></tr><tr><td><a class="mono" href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/evidence/validation_report.md" target="_blank" rel="noopener">evidence/validation_report.md</a></td><td>Consolidated judge-facing audit report</td><td class="mono">1.7 KB</td></tr><tr><td><a class="mono" href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/evidence/logs/" target="_blank" rel="noopener">evidence/logs/</a></td><td>Raw Harbor nop/oracle trial logs and grade output</td><td class="mono">dir</td></tr><tr><td><a class="mono" href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/generated_tasks/dataset.toml" target="_blank" rel="noopener">generated_tasks/dataset.toml</a></td><td>Runnable dataset manifest for all five tasks</td><td class="mono">1.1 KB</td></tr><tr><td><a class="mono" href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/Innodata_Track1_Team_Thrones.pptx" target="_blank" rel="noopener">Innodata_Track1_Team_Thrones.pptx</a></td><td>Final 12-slide submission deck</td><td class="mono">66.2 KB</td></tr><tr><td><a class="mono" href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/HACK2SKILL_SUBMISSION_BRIEF.md" target="_blank" rel="noopener">HACK2SKILL_SUBMISSION_BRIEF.md</a></td><td>Copy-paste Hack2Skill prototype brief</td><td class="mono">2.3 KB</td></tr><tr><td><a class="mono" href="https://github.com/sanelakshmidharreddy/innodata_AI/blob/main/DEMO_SCRIPT.md" target="_blank" rel="noopener">DEMO_SCRIPT.md</a></td><td>3–4 minute recorded walkthrough script</td><td class="mono">4.6 KB</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="reproduce">
+  <h2>Reproduce in four commands</h2>
+  <p class="hint" style="margin-top:0">One-time setup: start Docker Desktop, then add Harbor to PATH if needed:
+  <span class="mono">$env:PATH = "$env:APPDATA\Python\Python314\Scripts;$env:PATH"</span></p>
+  
+    <div class="cmd">
+      <div class="cmd-head"><span>1 · Overview + factory unit tests</span><button class="copy" data-copy="python -m pytest tests/ -v
+Get-ChildItem .\generated_tasks">copy</button></div>
+      <pre>python -m pytest tests/ -v
+Get-ChildItem .\generated_tasks</pre>
+    </div>
+    
+    <div class="cmd">
+      <div class="cmd-head"><span>2 · Live Harbor lint (real exit code)</span><button class="copy" data-copy="harbor lint .\generated_tasks\click_bytesize_type
+Get-Content .\evidence\logs\click_bytesize_type_lint.log">copy</button></div>
+      <pre>harbor lint .\generated_tasks\click_bytesize_type
+Get-Content .\evidence\logs\click_bytesize_type_lint.log</pre>
+    </div>
+    
+    <div class="cmd">
+      <div class="cmd-head"><span>3 · Live nop (0.0) + oracle (1.0)</span><button class="copy" data-copy="harbor run -p .\generated_tasks\click_bytesize_type -a nop -k 1 -o .\evidence\logs\demo_nop --no-delete -y
+harbor run -p .\generated_tasks\click_bytesize_type -a oracle -k 1 -o .\evidence\logs\demo_oracle --no-delete -y
+Get-Content .\evidence\logs\demo_nop\*\*\verifier\reward.txt
+Get-Content .\evidence\logs\demo_oracle\*\*\verifier\reward.txt">copy</button></div>
+      <pre>harbor run -p .\generated_tasks\click_bytesize_type -a nop -k 1 -o .\evidence\logs\demo_nop --no-delete -y
+harbor run -p .\generated_tasks\click_bytesize_type -a oracle -k 1 -o .\evidence\logs\demo_oracle --no-delete -y
+Get-Content .\evidence\logs\demo_nop\*\*\verifier\reward.txt
+Get-Content .\evidence\logs\demo_oracle\*\*\verifier\reward.txt</pre>
+    </div>
+    
+    <div class="cmd">
+      <div class="cmd-head"><span>4 · Mutation proof + validation report + dataset</span><button class="copy" data-copy="python -c &quot;import json;m=json.load(open(&#x27;evidence/mutation_report.json&#x27;));print(&#x27;tasks&#x27;,len(m[&#x27;tasks&#x27;]));[print(t[&#x27;task_id&#x27;],str(t[&#x27;killed_mutants&#x27;])+&#x27;/&#x27;+str(t[&#x27;total_mutants&#x27;])) for t in m[&#x27;tasks&#x27;]]&quot;
+Get-Content .\evidence\validation_report.md
+Get-Content .\generated_tasks\dataset.toml">copy</button></div>
+      <pre>python -c &quot;import json;m=json.load(open(&#x27;evidence/mutation_report.json&#x27;));print(&#x27;tasks&#x27;,len(m[&#x27;tasks&#x27;]));[print(t[&#x27;task_id&#x27;],str(t[&#x27;killed_mutants&#x27;])+&#x27;/&#x27;+str(t[&#x27;total_mutants&#x27;])) for t in m[&#x27;tasks&#x27;]]&quot;
+Get-Content .\evidence\validation_report.md
+Get-Content .\generated_tasks\dataset.toml</pre>
+    </div>
+    
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  Team Thrones · <span class="mono">"Fight for the Freedom and Justices in solutions"</span> ·
+  <a href="https://github.com/sanelakshmidharreddy/innodata_AI" target="_blank" rel="noopener">github.com/sanelakshmidharreddy/innodata_AI</a><br/>
+  Built from <span class="mono">evidence/telemetry.json</span>, <span class="mono">evidence/mutation_report.json</span>,
+  <span class="mono">evidence/diversity_matrix.json</span>, <span class="mono">evidence/validation_report.md</span> and raw Harbor logs.
+</div></footer>
+
+<script>
+document.querySelectorAll('button.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var text=btn.getAttribute('data-copy');
+    navigator.clipboard.writeText(text).then(function(){
+      var old=btn.textContent;btn.textContent='copied';setTimeout(function(){btn.textContent=old;},1200);
+    });
+  });
+});
+</script>
+</body>
+</html>
